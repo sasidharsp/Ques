@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LPL Financial · Technical Interview Prep Hub</title>
+<style>
+  :root{
+    --bg:#0b1f3a; --bg2:#0f2c52; --accent:#00a3e0; --accent2:#7ac943;
+    --ink:#1d2733; --muted:#5b6b7b; --line:#e2e8f0; --card:#ffffff;
+    --soft:#f4f7fb; --warn:#b9770e; --q:#0b3d6b; --a:#243b53;
+    --shadow:0 6px 24px rgba(11,31,58,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--soft);line-height:1.6}
+  .app{display:flex;min-height:100vh}
+
+  /* LEFT PANE */
+  .nav{width:300px;flex:0 0 300px;background:linear-gradient(180deg,var(--bg),var(--bg2));
+    color:#dbe7f5;position:sticky;top:0;height:100vh;overflow-y:auto;padding:0 0 40px}
+  .brand{padding:22px 22px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .brand h1{font-size:18px;margin:0;color:#fff;letter-spacing:.3px}
+  .brand span{display:block;font-size:12px;color:var(--accent);margin-top:4px;font-weight:600}
+  .nav .group-title{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;
+    color:#7f9bbd;padding:18px 22px 6px;margin:0}
+  .nav a{display:block;padding:11px 22px;color:#cdddef;text-decoration:none;
+    font-size:14px;border-left:3px solid transparent;transition:.15s}
+  .nav a small{display:block;color:#86a3c4;font-size:11px;margin-top:2px}
+  .nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .nav a.active{background:rgba(0,163,224,.16);border-left-color:var(--accent);color:#fff}
+  .nav .req{font-size:10px;color:#5f7ea3}
+
+  /* RIGHT PANE */
+  .content{flex:1;min-width:0;padding:34px 46px 80px;max-width:1100px}
+  section.role{display:none;animation:fade .25s ease}
+  section.role.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .role-head{background:linear-gradient(120deg,#0b1f3a,#13507f);color:#fff;
+    border-radius:16px;padding:28px 30px;box-shadow:var(--shadow)}
+  .role-head .reqid{font-size:12px;letter-spacing:1px;color:var(--accent2);font-weight:700}
+  .role-head h2{margin:6px 0 10px;font-size:26px}
+  .role-head p{margin:0;color:#d4e3f4;font-size:15px;max-width:80ch}
+
+  .story{background:var(--card);border-radius:14px;padding:24px 28px;margin-top:22px;
+    box-shadow:var(--shadow);border-left:5px solid var(--accent)}
+  .story h3{margin-top:0;color:var(--q)}
+  .story p{color:var(--a)}
+  .story .lens{background:var(--soft);border-radius:10px;padding:14px 18px;margin:14px 0;
+    border-left:3px solid var(--accent2)}
+
+  .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .skills span{background:#eaf6fc;color:#0b3d6b;border:1px solid #c5e7f7;
+    padding:6px 12px;border-radius:20px;font-size:13px;font-weight:500}
+  .skills span.good{background:#eef8e7;color:#3a6b16;border-color:#cfe6bb}
+
+  .setbar{display:flex;align-items:center;gap:12px;margin:34px 0 8px}
+  .setbar h3{margin:0;font-size:20px;color:var(--q)}
+  .badge{font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;color:#fff}
+  .b1{background:#2e8b57}.b2{background:#c1660e}.b3{background:#8e44ad}
+  .setdesc{color:var(--muted);font-size:14px;margin:2px 0 6px}
+
+  details.qa{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    margin:10px 0;box-shadow:0 1px 3px rgba(11,31,58,.05);overflow:hidden}
+  details.qa[open]{box-shadow:var(--shadow)}
+  details.qa summary{cursor:pointer;padding:14px 18px 14px 46px;font-weight:600;color:var(--q);
+    position:relative;list-style:none;font-size:15px}
+  details.qa summary::-webkit-details-marker{display:none}
+  details.qa summary:before{content:"Q";position:absolute;left:14px;top:13px;
+    width:22px;height:22px;background:var(--accent);color:#fff;border-radius:6px;
+    font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  details.qa[open] summary{background:var(--soft);border-bottom:1px solid var(--line)}
+  details.qa .ans{padding:14px 18px 16px 46px;color:var(--a);position:relative;font-size:14.5px}
+  details.qa .ans:before{content:"A";position:absolute;left:14px;top:14px;
+    width:22px;height:22px;background:var(--accent2);color:#fff;border-radius:6px;
+    font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  details.qa .ans code{background:#eef2f7;padding:1px 6px;border-radius:4px;
+    font-size:13px;color:#b5325a}
+  details.qa .ans ul{margin:8px 0}
+  .qnum{color:var(--muted);font-weight:700;margin-right:6px}
+
+  .controls{margin:18px 0 6px;display:flex;gap:10px;flex-wrap:wrap}
+  .controls button{background:#fff;border:1px solid var(--line);border-radius:8px;
+    padding:8px 14px;font-size:13px;cursor:pointer;color:var(--q);font-weight:600}
+  .controls button:hover{background:var(--soft)}
+  .note{font-size:13px;color:var(--muted);background:#fff7e6;border:1px solid #ffe3a3;
+    padding:10px 14px;border-radius:8px;margin-top:14px}
+  .menu-toggle{display:none}
+  @media(max-width:860px){
+    .app{flex-direction:column}
+    .nav{width:100%;height:auto;position:relative;flex:none}
+    .content{padding:22px 18px 60px}
+  }
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded',function(){
+    var links=document.querySelectorAll('.nav a[data-target]');
+    var sections=document.querySelectorAll('section.role');
+    function show(id){
+      sections.forEach(function(s){s.classList.toggle('active',s.id===id)});
+      links.forEach(function(l){l.classList.toggle('active',l.dataset.target===id)});
+      window.scrollTo({top:0,behavior:'smooth'});
+      if(history.replaceState)history.replaceState(null,'',  '#'+id);
+    }
+    links.forEach(function(l){
+      l.addEventListener('click',function(e){e.preventDefault();show(l.dataset.target)});
+    });
+    // expand/collapse controls (event delegation)
+    document.querySelector('.content').addEventListener('click',function(e){
+      var act=e.target.getAttribute && e.target.getAttribute('data-act');
+      if(!act)return;
+      var sec=e.target.closest('section.role');
+      var ds=sec.querySelectorAll('details.qa');
+      ds.forEach(function(d){d.open=(act==='expand')});
+    });
+    var initial=(location.hash||'#app-support').slice(1);
+    if(!document.getElementById(initial))initial='app-support';
+    show(initial);
+  });
+</script>
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <div class="brand">
+      <h1>LPL Financial</h1>
+      <span>Technical Interview Prep Hub · Hyderabad GCC</span>
+    </div>
+    <p class="group-title">Operations & Engineering Roles</p>
+    <a href="#app-support" data-target="app-support">Application Support Analyst — Tier 2
+      <small>Technology Operation Planning &amp; Support</small><span class="req">R-050289</span></a>
+    <a href="#automation" data-target="automation">Associate Professional — Automation Operator — Tier 2
+      <small>Run / Batch / RPA Operations</small><span class="req">R-050290</span></a>
+    <a href="#data-ops" data-target="data-ops">Associate Engineer I — Data Operations
+      <small>Pipelines · ETL · Data Quality</small><span class="req">R-050262</span></a>
+    <p class="group-title">Infrastructure Tracks</p>
+    <a href="#net-support" data-target="net-support">Network Support
+      <small>3 sets · 30 / 20 / 10 Q&amp;A</small></a>
+    <a href="#net-security" data-target="net-security">Network Security
+      <small>3 sets · 30 / 20 / 10 Q&amp;A</small></a>
+  </aside>
+  <main class="content">
+
+
+<!-- ============================ APPLICATION SUPPORT ANALYST TIER 2 ============================ -->
+<section class="role active" id="app-support">
+  <div class="role-head">
+    <div class="reqid">REQ R-050289 · HYDERABAD</div>
+    <h2>Application Support Analyst — Tier 2</h2>
+    <p>Technology Operation Planning &amp; Support. The engine-room role that keeps LPL's
+       advisor- and client-facing platforms healthy: triaging incidents, restoring service,
+       finding root cause, and feeding fixes back to engineering.</p>
+  </div>
+
+  <div class="story">
+    <h3>How to read this role — the story behind the title</h3>
+    <p>Picture LPL's trading, advisory, and account platforms as a busy airport. Tier 1 is the
+       check-in desk — they take the call, do the obvious checks, and hand off anything unusual.
+       <strong>Tier 2 is air-traffic control.</strong> When something is genuinely wrong — a batch
+       didn't post, an API is timing out, a report is missing, settlement files are stuck — Tier 2
+       owns the airspace: you see every aircraft (services), you know the approach paths
+       (data flows), and you make the call that gets things landing safely again.</p>
+    <div class="lens">
+      <strong>The lens interviewers use:</strong> they are not testing whether you memorised a tool.
+      They are testing whether, at 6 a.m. with an SLA breach looming, you can stay calm, form a
+      hypothesis, prove or disprove it with logs and metrics, restore service first, and only then
+      chase the root cause. In a regulated broker-dealer, "I restarted it and it's fine now" is never
+      a complete answer — they want to hear <em>mitigate → diagnose → document → prevent recurrence.</em>
+    </div>
+    <p>Frame every answer as a <strong>narrative of evidence</strong>: what you observed, what you
+       suspected, how you confirmed it, what you did, and how you'd stop it happening again. That
+       arc instantly signals a Tier-2 mindset rather than a Tier-1 one.</p>
+    <p><strong>Good-to-have skills that level you up for this role:</strong></p>
+    <div class="skills">
+      <span>ITIL incident/problem/change</span><span>SQL &amp; query tuning</span>
+      <span>Linux &amp; Windows troubleshooting</span><span>Log analysis (Splunk/ELK)</span>
+      <span>APM &amp; monitoring (Dynatrace/AppDynamics)</span><span>REST/SOAP &amp; API debugging</span>
+      <span>Batch / job scheduling (Autosys/Control-M)</span><span>App servers (Tomcat/IIS/JBoss)</span>
+      <span>Message queues (MQ/Kafka)</span><span>SFTP / Managed File Transfer</span>
+      <span class="good">+ Shell / Python / PowerShell scripting</span>
+      <span class="good">+ ServiceNow workflow</span>
+      <span class="good">+ TLS/cert lifecycle basics</span>
+      <span class="good">+ Cloud (AWS) fundamentals</span>
+      <span class="good">+ Financial-domain literacy (trades, settlement, positions)</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button data-act="expand">Expand all answers</button>
+    <button data-act="collapse">Collapse all</button>
+  </div>
+  <p class="setdesc">50 technical questions &amp; answers — incident handling, observability,
+     databases, OS, integrations, performance, and recovery.</p>
+
+  <details class="qa"><summary><span class="qnum">1.</span>Walk me through your structured approach when a production application is down.</summary>
+    <div class="ans">Acknowledge and set severity, then <strong>restore before you explain</strong>.
+    I scope blast radius (one user, one region, or everyone?), check recent changes/deployments,
+    pull dashboards and logs for the failing component, form a hypothesis, and test the cheapest one
+    first. I communicate status to stakeholders on a cadence, apply a mitigation (failover, restart,
+    rollback, feature flag off), confirm recovery against a real transaction, then open a problem
+    record for root cause. The discipline is: <code>mitigate → diagnose → document → prevent</code>.</div></details>
+
+  <details class="qa"><summary><span class="qnum">2.</span>Difference between an incident, a problem, and a change in ITIL terms?</summary>
+    <div class="ans">An <strong>incident</strong> is an unplanned interruption or degradation — the goal is
+    fast service restoration. A <strong>problem</strong> is the underlying cause of one or more incidents —
+    the goal is root-cause elimination. A <strong>change</strong> is any controlled modification to the
+    environment. They link together: an incident is mitigated, a problem record investigates why, and a
+    change implements the permanent fix through the CAB/approval process.</div></details>
+
+  <details class="qa"><summary><span class="qnum">3.</span>An application is "slow." How do you turn that vague report into a diagnosis?</summary>
+    <div class="ans">Quantify it: which transaction, how slow vs. baseline, since when, for whom.
+    Then walk the request path layer by layer — client/network, web server, app tier, database,
+    downstream APIs. I use APM traces to find where latency accumulates, check CPU/memory/GC, thread
+    pools and connection pools, slow-query logs, and queue depths. "Slow" almost always localises to
+    one hop; the evidence tells you which.</div></details>
+
+  <details class="qa"><summary><span class="qnum">4.</span>How do you read a Java stack trace to find the real culprit?</summary>
+    <div class="ans">Read top-down for the exception type and message, but find the <strong>"Caused by:"</strong>
+    chain — the deepest cause is usually the root. I locate the first line referencing our own package
+    (not framework/library code) to pinpoint where it originated. <code>NullPointerException</code>,
+    <code>SQLException</code>, or <code>TimeoutException</code> each point to different layers, and the line
+    numbers map to the code or config that failed.</div></details>
+
+  <details class="qa"><summary><span class="qnum">5.</span>What's the difference between CPU-bound and memory-bound slowness, and how do you tell them apart?</summary>
+    <div class="ans">CPU-bound shows sustained high CPU with healthy memory — usually inefficient code, regex,
+    serialization, or a busy loop. Memory-bound shows rising heap, frequent/long garbage collection,
+    or swapping, leading to pauses and <code>OutOfMemoryError</code>. I use <code>top</code>/Task Manager,
+    GC logs, and heap dumps. High CPU <em>caused by</em> GC is the classic trap — it looks CPU-bound but the
+    real issue is memory pressure.</div></details>
+
+  <details class="qa"><summary><span class="qnum">6.</span>A nightly batch job failed halfway. What are your first considerations before re-running?</summary>
+    <div class="ans"><strong>Idempotency and checkpoints.</strong> I must know whether the job is restartable,
+    where it failed, and whether partial work was committed — re-running a non-idempotent job can
+    double-post transactions. I check the scheduler log (Autosys/Control-M), the job's own log, and any
+    output/staging tables, then decide: restart from checkpoint, run a corrective/cleanup step first, or
+    restore and rerun. I confirm upstream dependencies and the data cutoff before triggering.</div></details>
+
+  <details class="qa"><summary><span class="qnum">7.</span>Explain a deadlock in a database and how you'd resolve a recurring one.</summary>
+    <div class="ans">A deadlock is when two sessions each hold a lock the other needs, so neither can proceed; the
+    DB picks a victim and rolls it back. I capture the deadlock graph (e.g., SQL Server's deadlock trace
+    or <code>pg_locks</code>), identify the objects and statement order, and fix it by making all code
+    acquire locks in a consistent order, shortening transactions, adding the right index to reduce lock
+    scope, or lowering isolation where safe.</div></details>
+
+  <details class="qa"><summary><span class="qnum">8.</span>How would you find the slow query behind a database-driven slowdown?</summary>
+    <div class="ans">Use the slow-query log or DMVs/AWR. In SQL Server I'd query
+    <code>sys.dm_exec_query_stats</code> ordered by total/avg elapsed time; in Oracle the AWR top-SQL;
+    in Postgres <code>pg_stat_statements</code>. Then run the execution plan to spot full scans, missing
+    indexes, bad cardinality estimates, or implicit type conversions. Often a single query regressed
+    after a stats change or data growth.</div></details>
+
+  <details class="qa"><summary><span class="qnum">9.</span>What does an execution plan tell you, and what red flags do you look for?</summary>
+    <div class="ans">It shows how the optimizer accesses data — join types, scans vs. seeks, and estimated vs.
+    actual rows. Red flags: full table/clustered-index scans on large tables, a big gap between estimated
+    and actual rows (stale statistics), expensive sorts/hash joins from missing indexes, key lookups, and
+    implicit conversions that disable index usage.</div></details>
+
+  <details class="qa"><summary><span class="qnum">10.</span>Write a query to find duplicate records in a table.</summary>
+    <div class="ans"><code>SELECT key_col, COUNT(*) FROM tbl GROUP BY key_col HAVING COUNT(*) &gt; 1;</code>
+    To see the full duplicate rows I'd use a window function:
+    <code>SELECT * FROM (SELECT *, ROW_NUMBER() OVER(PARTITION BY key_col ORDER BY id) rn FROM tbl) t WHERE rn &gt; 1;</code>
+    — that also gives a safe way to delete only the extras.</div></details>
+
+  <details class="qa"><summary><span class="qnum">11.</span>Difference between INNER, LEFT, and FULL OUTER JOIN with a support example.</summary>
+    <div class="ans">INNER returns only matching rows in both tables. LEFT returns all left rows plus matches
+    (nulls where none) — useful to find orders with <em>no</em> settlement record. FULL OUTER returns all
+    rows from both sides. In reconciliation work, a LEFT/RIGHT join with an <code>IS NULL</code> filter is
+    how I find records present on one side but missing on the other.</div></details>
+
+  <details class="qa"><summary><span class="qnum">12.</span>How do you investigate a Linux server that suddenly has high load?</summary>
+    <div class="ans">Start with <code>uptime</code>/<code>top</code> for load and which processes burn CPU, then
+    split the cause: <code>vmstat</code> for CPU vs. I/O wait, <code>iostat</code> for disk, <code>free -m</code>
+    for memory/swap, <code>df -h</code> for full filesystems, and <code>iotop</code> for I/O hogs. High load with
+    high I/O-wait points to disk; high load with high user CPU points to a runaway process. Then I drill into
+    that PID.</div></details>
+
+  <details class="qa"><summary><span class="qnum">13.</span>A filesystem is 100% full on a prod box. What do you do?</summary>
+    <div class="ans">First confirm impact, then free space safely. <code>df -h</code> to find the full mount,
+    <code>du -sh *</code> to find the big directories — usually runaway logs or temp files. I rotate/compress
+    or remove old logs (never the active file an app holds open — truncate it instead), and check for deleted-
+    but-open files with <code>lsof | grep deleted</code> that still hold space. Then I fix the root cause:
+    log rotation, retention, or a disk-space alert threshold.</div></details>
+
+  <details class="qa"><summary><span class="qnum">14.</span>How do you check which process is listening on a given port?</summary>
+    <div class="ans">On Linux: <code>ss -ltnp | grep :8443</code> (or <code>netstat -tulpn</code>). On Windows:
+    <code>netstat -ano | findstr 8443</code> then map the PID with <code>tasklist</code>. This is my go-to when an
+    app won't start because the port is already bound, or to confirm a service is actually listening where we
+    expect.</div></details>
+
+  <details class="qa"><summary><span class="qnum">15.</span>An app can't reach a downstream service. How do you isolate network vs. app?</summary>
+    <div class="ans">Test from the app server itself, layer by layer: DNS resolves (<code>nslookup</code>),
+    host reachable (<code>ping</code>/route), port open (<code>telnet</code>/<code>nc -zv host port</code>), TLS
+    handshake succeeds (<code>openssl s_client</code>), then an actual app-level call (<code>curl -v</code>). If
+    the socket connects but the app call fails, it's app/auth/payload; if the socket never connects, it's
+    network/firewall/DNS. Isolating the failing layer is the whole game.</div></details>
+
+  <details class="qa"><summary><span class="qnum">16.</span>What does HTTP 502 vs 503 vs 504 tell you as a support analyst?</summary>
+    <div class="ans">All come from a proxy/load balancer. <strong>502 Bad Gateway</strong> — the upstream returned
+    an invalid response or crashed. <strong>503 Service Unavailable</strong> — no healthy backends / overloaded /
+    in maintenance. <strong>504 Gateway Timeout</strong> — upstream took too long to respond. So 503 says
+    "capacity/health," 504 says "it's slow," and 502 says "it answered wrong or died." Each routes my
+    investigation differently.</div></details>
+
+  <details class="qa"><summary><span class="qnum">17.</span>Difference between 401 and 403, and how that changes your troubleshooting?</summary>
+    <div class="ans"><strong>401 Unauthorized</strong> means authentication failed or is missing — bad/expired
+    token, wrong credentials. <strong>403 Forbidden</strong> means the identity is known but lacks permission —
+    authorization/entitlement problem. So 401 sends me to the auth/token/SSO layer; 403 sends me to roles,
+    scopes, and access policy.</div></details>
+
+  <details class="qa"><summary><span class="qnum">18.</span>How do you debug a failing REST API call end-to-end?</summary>
+    <div class="ans">Reproduce with <code>curl -v</code> or Postman capturing the full request/response —
+    method, URL, headers, auth, body, status code, and response payload. I verify the endpoint and content-type,
+    check auth tokens and expiry, inspect the status code family (4xx = client/our request, 5xx = server), and
+    correlate with the provider's logs using a request/correlation ID. Most "API is broken" tickets are a stale
+    token, a contract change, or a payload/encoding issue.</div></details>
+
+  <details class="qa"><summary><span class="qnum">19.</span>What is idempotency and why does it matter in retries and payments?</summary>
+    <div class="ans">An idempotent operation produces the same result no matter how many times it's applied —
+    e.g., setting a status to "paid." It matters because clients retry on timeouts; without idempotency a retry
+    can double-charge or double-post a trade. The pattern is an idempotency key the server records so duplicate
+    requests are recognised and the original result is returned rather than re-executed.</div></details>
+
+  <details class="qa"><summary><span class="qnum">20.</span>Explain message queues and what "consumer lag" indicates.</summary>
+    <div class="ans">A queue (MQ/Kafka) decouples producers from consumers so work is buffered and processed
+    asynchronously and resiliently. <strong>Consumer lag</strong> is the gap between the latest message produced
+    and the latest one consumed — growing lag means consumers can't keep up (slow processing, a stuck consumer,
+    too few partitions/instances, or a poison message). It's an early warning of downstream backlog before users
+    even notice.</div></details>
+
+  <details class="qa"><summary><span class="qnum">21.</span>What is a dead-letter queue and when would you inspect it?</summary>
+    <div class="ans">A DLQ holds messages that couldn't be processed after the configured retries — bad format,
+    a failing validation, or a downstream that's down. I inspect it when records "go missing": the DLQ tells me
+    exactly which messages failed and why, so I can fix the data or the consumer, then replay them. Letting a DLQ
+    grow silently is how reconciliation breaks.</div></details>
+
+  <details class="qa"><summary><span class="qnum">22.</span>A scheduled SFTP file didn't arrive. How do you troubleshoot the transfer?</summary>
+    <div class="ans">Check our side first: did the job that generates the file run and produce output? Then the
+    transport: connectivity to the SFTP host/port, credentials/SSH key validity, and the remote directory and
+    naming pattern. I review the MFT/SFTP logs for connect, auth, and put/get results, check disk space and file
+    locks, and verify the partner didn't change the path or rotate keys. I also confirm whether the file is
+    pending vs. truly failed before re-sending to avoid duplicates.</div></details>
+
+  <details class="qa"><summary><span class="qnum">23.</span>An SSL/TLS certificate just expired in production. Walk me through it.</summary>
+    <div class="ans">Confirm with <code>openssl s_client -connect host:443</code> or
+    <code>echo | openssl x509 -noout -dates</code>. Restore service by deploying the renewed cert and full chain
+    to the right store (and any load balancer/keystore), then restart or reload the service. I verify the chain is
+    complete (no missing intermediates) and the SAN matches the hostname. Prevention: a cert inventory with expiry
+    monitoring and alerts well ahead of expiry — expiries should never be a surprise.</div></details>
+
+  <details class="qa"><summary><span class="qnum">24.</span>How do you approach a memory leak in a long-running Java service?</summary>
+    <div class="ans">Confirm the trend: heap grows over time and isn't reclaimed after full GC, eventually
+    <code>OutOfMemoryError</code>. I enable GC logging, take heap dumps at intervals, and compare with a tool like
+    Eclipse MAT to find which object type keeps growing and what's retaining it (the dominator tree). Common
+    culprits are unbounded caches, static collections, or unclosed resources. Short-term mitigation is a scheduled
+    restart; the real fix is the retained reference.</div></details>
+
+  <details class="qa"><summary><span class="qnum">25.</span>What's the difference between vertical and horizontal scaling for a struggling app?</summary>
+    <div class="ans">Vertical = bigger box (more CPU/RAM) — quick but capped and a single point of failure.
+    Horizontal = more instances behind a load balancer — better resilience and near-linear scale, but the app must
+    be stateless or externalise session/state. For a stateless web tier I'd scale out; for a constrained DB I might
+    scale up first, then add read replicas.</div></details>
+
+  <details class="qa"><summary><span class="qnum">26.</span>What is a health check and why is a "shallow" one dangerous?</summary>
+    <div class="ans">A health check tells the load balancer/orchestrator whether an instance can serve traffic.
+    A shallow check (just "process is up" / returns 200) is dangerous because the app can be up but unable to reach
+    its database or downstreams — so traffic keeps flowing to a broken node. A <em>deep</em> health check validates
+    critical dependencies, so unhealthy instances are pulled out automatically.</div></details>
+
+  <details class="qa"><summary><span class="qnum">27.</span>Explain the difference between logs, metrics, and traces.</summary>
+    <div class="ans"><strong>Logs</strong> are discrete event records (what happened, with detail).
+    <strong>Metrics</strong> are numeric time-series (CPU, latency, error rate) — great for trends and alerts.
+    <strong>Traces</strong> follow a single request across services to show where time is spent. Together they're
+    the three pillars of observability: metrics tell you <em>something's wrong</em>, traces tell you <em>where</em>,
+    logs tell you <em>why</em>.</div></details>
+
+  <details class="qa"><summary><span class="qnum">28.</span>How would you build a useful Splunk/ELK query to investigate an error spike?</summary>
+    <div class="ans">Scope by time window and source, filter to the error level or signature, and aggregate to
+    see the shape — e.g., in Splunk <code>index=app error | stats count by error_code, host | sort -count</code>,
+    or a timechart to see when it started. I correlate the spike with deployments or upstream events, then drill
+    into a sample with the correlation ID to follow one failing request end-to-end.</div></details>
+
+  <details class="qa"><summary><span class="qnum">29.</span>What is a correlation/trace ID and why does it matter in microservices?</summary>
+    <div class="ans">It's a unique ID attached to a request and propagated through every service and log line it
+    touches. In a distributed system one user action spans many services; the correlation ID lets me stitch those
+    logs together and follow the request's full journey instead of guessing which log lines belong together. Without
+    it, cross-service debugging is nearly impossible.</div></details>
+
+  <details class="qa"><summary><span class="qnum">30.</span>Define RTO and RPO and why support analysts must know them.</summary>
+    <div class="ans"><strong>RTO (Recovery Time Objective)</strong> is how fast service must be restored after
+    an outage; <strong>RPO (Recovery Point Objective)</strong> is how much data loss is tolerable (the backup/replication
+    interval). They drive my decisions during a disaster: whether to fail over, restore from backup, or wait — and they
+    set the expectations I communicate to the business. In a broker-dealer these are often tight and contractual.</div></details>
+
+  <details class="qa"><summary><span class="qnum">31.</span>What's the difference between failover and switchover?</summary>
+    <div class="ans">A <strong>switchover</strong> is a planned, controlled move to a standby (e.g., for maintenance),
+    usually with no data loss. A <strong>failover</strong> is the automatic or emergency move when the primary fails
+    unexpectedly, which may involve some data loss up to the RPO. Knowing which you're doing changes the runbook and the
+    risk you accept.</div></details>
+
+  <details class="qa"><summary><span class="qnum">32.</span>How do you handle a P1 affecting many users while leadership is asking for updates every 5 minutes?</summary>
+    <div class="ans">Separate the roles: a technical lead drives the fix while a communications owner posts updates
+    on an agreed cadence so engineers aren't interrupted. I give factual, time-stamped updates — impact, current action,
+    next checkpoint — and avoid speculation. Restore first; the post-incident review and RCA come after. Clear, calm,
+    regular communication is itself part of incident management.</div></details>
+
+  <details class="qa"><summary><span class="qnum">33.</span>What goes into a good Root Cause Analysis (RCA)?</summary>
+    <div class="ans">A factual timeline, the impact (users, duration, transactions), the trigger and the true root
+    cause (use the 5 Whys to get past symptoms), what mitigated it, and concrete corrective and preventive actions with
+    owners and dates. A good RCA is blameless and focuses on the system and process, not the person — the test is whether
+    it prevents recurrence.</div></details>
+
+  <details class="qa"><summary><span class="qnum">34.</span>A deployment caused errors. What's your rollback decision process?</summary>
+    <div class="ans">If errors started right after the release and impact is significant, I roll back rather than
+    debug live — restoring service is priority. I check whether rollback is clean (DB migrations may be one-way; a
+    backward-incompatible schema change can't simply be reverted). If a feature flag exists, toggling it off is faster and
+    safer than a full rollback. Then we diagnose in lower environments.</div></details>
+
+  <details class="qa"><summary><span class="qnum">35.</span>What is a connection pool and what symptoms appear when it's exhausted?</summary>
+    <div class="ans">A connection pool reuses a fixed set of DB connections instead of opening one per request.
+    When exhausted, requests block waiting for a free connection, you see timeouts and a growing thread/queue, and
+    throughput collapses even though the DB itself looks idle. Causes: connections not being released (leaks), pool sized
+    too small, or slow queries holding connections too long.</div></details>
+
+  <details class="qa"><summary><span class="qnum">36.</span>How does caching help, and what's the danger of a stale or stampeding cache?</summary>
+    <div class="ans">Caching stores expensive results closer to the consumer to cut latency and load. The dangers:
+    <strong>stale data</strong> if invalidation is wrong (users see old prices/balances), and a <strong>cache stampede</strong>
+    when many keys expire at once and everything hammers the database simultaneously. Mitigations are sensible TTLs, staggered
+    expiry/jitter, and request coalescing so only one caller refreshes a key.</div></details>
+
+  <details class="qa"><summary><span class="qnum">37.</span>Explain the difference between synchronous and asynchronous processing in app behaviour.</summary>
+    <div class="ans">Synchronous: the caller waits for the result — simple but coupled and sensitive to downstream
+    latency. Asynchronous: work is handed off (queue/event) and processed later — resilient and scalable, but introduces
+    eventual consistency and the need to track status. In support terms, a sync call failing is immediate; an async failure
+    may surface later as a stuck queue or a missing downstream record.</div></details>
+
+  <details class="qa"><summary><span class="qnum">38.</span>What is the difference between a thread dump and a heap dump, and when do you take each?</summary>
+    <div class="ans">A <strong>thread dump</strong> is a snapshot of all threads and their stacks — I take it when the
+    app hangs or CPU is high to find stuck/blocked threads, deadlocks, or a hot loop. A <strong>heap dump</strong> is a
+    snapshot of all objects in memory — I take it for memory leaks or <code>OutOfMemoryError</code> to find what's consuming
+    and retaining the heap. Threads for "stuck/slow," heap for "running out of memory."</div></details>
+
+  <details class="qa"><summary><span class="qnum">39.</span>How do you safely apply a quick database fix in production?</summary>
+    <div class="ans">Never run ad-hoc DML blind. I write the statement, run a <code>SELECT</code> with the same
+    <code>WHERE</code> clause first to confirm the exact affected rows, wrap it in an explicit transaction, take a
+    backup/before-image, and have a second person review it (four-eyes) given it's a regulated environment. I also confirm
+    a change record/approval exists. Then execute, verify the row count, and keep rollback ready before committing.</div></details>
+
+  <details class="qa"><summary><span class="qnum">40.</span>What's the difference between authentication and authorization in app access issues?</summary>
+    <div class="ans">Authentication verifies <em>who</em> you are (login, MFA, token). Authorization verifies
+    <em>what you're allowed to do</em> (roles, entitlements, scopes). A user who can log in but gets "access denied" has an
+    authorization problem; a user who can't log in at all has an authentication problem. Splitting the two immediately
+    narrows where I look — SSO/IdP vs. role/entitlement config.</div></details>
+
+  <details class="qa"><summary><span class="qnum">41.</span>What is the OSI model worth knowing for an app support analyst?</summary>
+    <div class="ans">It's a layered mental model that helps localise faults: L1/2 physical/link, L3 IP routing,
+    L4 TCP/UDP ports and connections, L7 the application/HTTP. When I troubleshoot, I move up the layers — is it reachable
+    (L3), is the port open and the handshake done (L4), is the app responding correctly (L7)? Naming the layer where it
+    breaks keeps the conversation precise with network teams.</div></details>
+
+  <details class="qa"><summary><span class="qnum">42.</span>TCP vs UDP — why does it matter when an app integration misbehaves?</summary>
+    <div class="ans">TCP is connection-oriented, ordered, and reliable (retransmits, acks) — used by most app
+    integrations and HTTP. UDP is connectionless and fire-and-forget — used by DNS, syslog, some streaming/market-data
+    feeds. If a UDP-based feed "drops data," there's no built-in retransmission, so loss is silent; if a TCP integration
+    stalls, I look at handshakes, window/retransmits, and resets.</div></details>
+
+  <details class="qa"><summary><span class="qnum">43.</span>How do you investigate intermittent failures that you "can't reproduce"?</summary>
+    <div class="ans">Intermittent usually means a pattern. I gather many occurrences and look for correlation —
+    specific host in a pool, time of day (batch overlap), particular input, or a downstream blip. I add or raise logging and
+    capture correlation IDs, check load-balancer distribution (is it one bad node?), and review metrics around each event.
+    "Random" failures almost always cluster once you have enough data points.</div></details>
+
+  <details class="qa"><summary><span class="qnum">44.</span>What is a runbook and what makes a good one?</summary>
+    <div class="ans">A runbook is a step-by-step operational guide for a known task or failure — restart order,
+    health checks, escalation, validation steps. A good one is precise and copy-paste-ready (exact commands/paths), states
+    pre-checks and expected output, includes rollback, and is kept current. It turns a 2 a.m. panic into a checklist and lets
+    any on-call engineer act confidently and consistently.</div></details>
+
+  <details class="qa"><summary><span class="qnum">45.</span>How do you prioritise when three incidents arrive at once?</summary>
+    <div class="ans">By impact and urgency, not by who shouted first. I assess business impact (revenue, client-
+    facing, regulatory/SLA, number of users) and whether each is degrading or stable, then triage: the client-facing
+    settlement issue beats an internal report delay. I delegate or park lower-priority items with a holding note, and keep
+    each stakeholder informed of where their issue sits. Conscious prioritisation, communicated clearly, is the skill.</div></details>
+
+  <details class="qa"><summary><span class="qnum">46.</span>Explain blue-green and canary deployments and how they reduce support pain.</summary>
+    <div class="ans"><strong>Blue-green</strong> keeps two identical environments and switches traffic to the new
+    one once verified — instant rollback by switching back. <strong>Canary</strong> sends a small slice of traffic to the
+    new version first, watches error/latency, then ramps up. Both shrink blast radius and make rollback trivial, so a bad
+    release affects few users and is reversible in seconds.</div></details>
+
+  <details class="qa"><summary><span class="qnum">47.</span>What's the difference between monitoring and observability?</summary>
+    <div class="ans">Monitoring watches predefined signals and alerts on known failure modes ("is CPU &gt; 90%?").
+    Observability is the ability to ask new questions about a system's internal state from its outputs — to debug problems
+    you didn't anticipate. Monitoring tells you something broke; observability lets you explore <em>why</em> for novel issues.
+    Mature teams need both.</div></details>
+
+  <details class="qa"><summary><span class="qnum">48.</span>How would you script a routine health check, and what would it verify?</summary>
+    <div class="ans">A small shell/Python/PowerShell script that checks the things that actually predict outages:
+    process/service up, port listening, a real dependency call (DB <code>SELECT 1</code>, downstream ping), disk and memory
+    thresholds, certificate expiry days remaining, and recent error count in the log. It exits non-zero and alerts on failure,
+    and I'd schedule it so we detect issues before users report them. Automating the boring checks frees Tier-2 for real
+    problem-solving.</div></details>
+
+  <details class="qa"><summary><span class="qnum">49.</span>A report shows numbers that don't reconcile with the source system. How do you investigate?</summary>
+    <div class="ans">Treat it as a data-lineage problem. I confirm both sides use the same as-of time/cutoff and
+    filters, then trace the data backwards: source → extract → transform → load → report, comparing record counts and key
+    totals at each hop to find where the divergence is introduced. Common causes are timing (report ran before the feed
+    completed), a failed/partial load, duplicate rows, or a transformation/rounding rule. Pinpoint the hop, then fix and
+    re-run.</div></details>
+
+  <details class="qa"><summary><span class="qnum">50.</span>What does "shift-left" support mean and how would you reduce repeat tickets?</summary>
+    <div class="ans">Shift-left means resolving issues earlier and at lower cost — empowering Tier 1 (or users)
+    with knowledge articles and self-service, and preventing issues via better monitoring and automation. I'd analyse ticket
+    trends to find the top recurring incidents, automate or self-heal the common ones, write KB articles and runbooks so
+    Tier 1 can resolve them, and feed persistent root causes back to engineering as permanent fixes. The goal is fewer
+    tickets reaching Tier 2, not just faster handling.</div></details>
+</section>
+
+
+<!-- ============================ AUTOMATION OPERATOR TIER 2 ============================ -->
+<section class="role" id="automation">
+  <div class="role-head">
+    <div class="reqid">REQ R-050290 · HYDERABAD</div>
+    <h2>Associate Professional — Automation Operator — Tier 2</h2>
+    <p>The hands on the controls of LPL's automated estate: job schedules, batch streams, RPA bots,
+       and scripted runbooks. You keep the lights green, intervene when automation stumbles, and turn
+       repetitive manual toil into reliable, monitored automation.</p>
+  </div>
+
+  <div class="story">
+    <h3>How to read this role — the story behind the title</h3>
+    <p>If the Application Support Analyst is air-traffic control, the <strong>Automation Operator is the
+       factory-floor supervisor of a highly automated plant.</strong> Hundreds of jobs and bots run on a
+       choreography — files arrive, batches transform them, bots key data into systems, reports fire out.
+       Most nights it runs itself. Your job is to <em>watch the choreography</em>, catch the one dancer who
+       missed a step, and decide in seconds whether to nudge, retry, skip, or stop the whole show before a
+       missed step cascades.</p>
+    <div class="lens">
+      <strong>The lens interviewers use:</strong> they want an operator who understands <em>why</em> a job
+      exists, not just which button restarts it. Can you reason about dependencies, idempotency, and blast
+      radius? Do you know the difference between "rerun it" and "rerun it and corrupt the day's data"? And
+      crucially — do you have the engineer's instinct to <em>remove</em> the manual step entirely so it never
+      pages anyone again? Tier 2 here means you both operate and improve the automation.
+    </div>
+    <p>Tell your answers as <strong>operate-then-engineer</strong> stories: how you'd safely recover the run
+       tonight, and how you'd make it self-healing or unnecessary tomorrow.</p>
+    <p><strong>Good-to-have skills that level you up for this role:</strong></p>
+    <div class="skills">
+      <span>Job scheduling (Autosys / Control-M / Tidal)</span><span>Batch operations &amp; dependencies</span>
+      <span>RPA (UiPath / Blue Prism / Automation Anywhere)</span><span>Shell / Bash</span>
+      <span>PowerShell</span><span>Python scripting</span>
+      <span>cron &amp; Windows Task Scheduler</span><span>Monitoring &amp; alerting</span>
+      <span>REST APIs &amp; JSON</span><span>SQL basics</span>
+      <span class="good">+ CI/CD pipelines (Jenkins/GitLab)</span>
+      <span class="good">+ Version control (Git)</span>
+      <span class="good">+ Orchestration (Airflow / Ansible)</span>
+      <span class="good">+ ITIL incident/change</span>
+      <span class="good">+ Idempotent &amp; restartable design thinking</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button data-act="expand">Expand all answers</button>
+    <button data-act="collapse">Collapse all</button>
+  </div>
+  <p class="setdesc">50 technical questions &amp; answers — scheduling, batch, RPA, scripting,
+     orchestration, error handling, and reliability.</p>
+
+  <details class="qa"><summary><span class="qnum">1.</span>What is job scheduling and why use a tool like Control-M/Autosys instead of plain cron?</summary>
+    <div class="ans">Schedulers run jobs at the right time and in the right order. Enterprise tools add what cron
+    lacks: cross-server dependencies, calendars (business days/holidays), conditional flows, SLA tracking, retries,
+    alerting, centralised monitoring, audit, and security. cron is fine for one box and one job; an enterprise estate
+    needs dependency-aware orchestration with visibility and control.</div></details>
+
+  <details class="qa"><summary><span class="qnum">2.</span>Explain a job dependency and what happens when an upstream job fails.</summary>
+    <div class="ans">A dependency means a job only starts when a condition is met — usually a predecessor's success or
+    a file's arrival. If the upstream fails, dependent jobs stay in a waiting/held state rather than running on bad or
+    missing data. My task is to fix or rerun the predecessor so the chain resumes; force-completing a failed parent to
+    "unblock" children is how you push corrupt data downstream.</div></details>
+
+  <details class="qa"><summary><span class="qnum">3.</span>Decode a cron expression: <code>30 6 * * 1-5</code>.</summary>
+    <div class="ans">Minute 30, hour 6, every day-of-month, every month, weekdays Monday–Friday — so 06:30 on
+    business weekdays. The five fields are minute, hour, day-of-month, month, day-of-week. I always sanity-check the
+    timezone the scheduler uses, because the same expression fires at different wall-clock times across regions and
+    around DST.</div></details>
+
+  <details class="qa"><summary><span class="qnum">4.</span>What is idempotency in batch processing and why is it the operator's safety net?</summary>
+    <div class="ans">An idempotent job produces the same end state no matter how many times it runs. It's the safety
+    net because operators retry failed jobs — if the job isn't idempotent, a rerun can double-load files, double-post
+    entries, or re-send notifications. Designs achieve it with run keys, "delete-then-insert" for the period, upserts,
+    or processed-file tracking so re-processing is harmless.</div></details>
+
+  <details class="qa"><summary><span class="qnum">5.</span>A job is stuck in "running" for hours but seems to do nothing. How do you investigate?</summary>
+    <div class="ans">Distinguish hung from slow. I check the agent/host the job runs on, the process and its CPU/IO
+    (is it working or blocked?), the job log for the last activity, and whether it's waiting on a lock, a file, or a
+    downstream call. A long-idle process with no log progress and a held DB lock is hung — I'd capture state, kill and
+    rerun if it's restartable, and check why (deadlock, network stall, waiting on input that never arrived).</div></details>
+
+  <details class="qa"><summary><span class="qnum">6.</span>What's the difference between rerunning, restarting from a checkpoint, and force-completing a job?</summary>
+    <div class="ans"><strong>Rerun</strong> executes the whole job again (safe only if idempotent).
+    <strong>Restart from checkpoint</strong> resumes from the last completed step, avoiding repeating committed work.
+    <strong>Force-complete</strong> marks it successful without running — used only when work was done manually or is
+    genuinely not needed, because it releases dependents. Choosing wrong either duplicates work or releases the chain on
+    incomplete data.</div></details>
+
+  <details class="qa"><summary><span class="qnum">7.</span>What is an exit code and how do schedulers use it?</summary>
+    <div class="ans">An exit/return code is the number a process returns on completion — by convention <code>0</code>
+    means success and non-zero means failure. Schedulers branch on it: success releases dependents, failure triggers
+    alerts/retries. A common pitfall is a script that swallows errors and exits 0 anyway, so the scheduler thinks it
+    succeeded — robust scripts propagate the real exit code.</div></details>
+
+  <details class="qa"><summary><span class="qnum">8.</span>How would you make a shell script fail fast and safe?</summary>
+    <div class="ans">Start with <code>set -euo pipefail</code> — exit on any error, treat unset variables as errors,
+    and fail a pipeline if any stage fails. I add explicit error checks on critical commands, use traps for cleanup,
+    log with timestamps, and return meaningful exit codes. This prevents the classic disaster where one step fails but
+    the script blunders on and reports success.</div></details>
+
+  <details class="qa"><summary><span class="qnum">9.</span>What is RPA and when is it the right tool versus an API integration?</summary>
+    <div class="ans">RPA automates by driving the UI the way a human would — clicks and keystrokes across apps. It's
+    right when there's no API (legacy/vendor systems), for quick wins, or to bridge systems short-term. An API
+    integration is more robust, faster, and less fragile, so it's preferred when one exists. RPA is the pragmatic
+    "surface" automation; APIs are the durable "under the hood" automation.</div></details>
+
+  <details class="qa"><summary><span class="qnum">10.</span>Why are RPA bots fragile, and how do you make them more resilient?</summary>
+    <div class="ans">They depend on the UI — a moved button, changed label, slow load, or popup breaks them. I make
+    them resilient with stable selectors (IDs/attributes, not screen coordinates), explicit waits instead of fixed
+    sleeps, exception handling with retries, validation of each step's result, and screenshots on failure. Where
+    possible I replace brittle screen-scraping with an API call behind the same workflow.</div></details>
+
+  <details class="qa"><summary><span class="qnum">11.</span>What is an exception/business queue in RPA and how do you handle items that fail?</summary>
+    <div class="ans">Many RPA platforms process work as queue items with states (new, in-progress, success, failed).
+    Failed items split into <strong>business exceptions</strong> (bad/invalid data — route to a human) and
+    <strong>application/system exceptions</strong> (system down/timeout — safe to retry). I configure retry limits for
+    system exceptions, route business exceptions for manual handling, and monitor the queue so a growing failed count
+    raises an alert before the backlog hurts the business.</div></details>
+
+  <details class="qa"><summary><span class="qnum">12.</span>How do you handle credentials and secrets in automation securely?</summary>
+    <div class="ans">Never hard-code them. I store secrets in a vault/credential store (CyberArk, RPA orchestrator
+    asset store, AWS Secrets Manager) and retrieve at runtime, scope bot/service accounts to least privilege, rotate
+    regularly, and keep them out of logs and source control. In a financial firm this is also an audit and compliance
+    requirement, not just good hygiene.</div></details>
+
+  <details class="qa"><summary><span class="qnum">13.</span>What's the difference between an attended and unattended bot?</summary>
+    <div class="ans">An <strong>attended</strong> bot runs on a user's machine, triggered by and assisting a person
+    in real time (e.g., during a call). An <strong>unattended</strong> bot runs autonomously on a server/VDI on a
+    schedule or queue, no human present — that's what an operator monitors and recovers. Unattended bots need robust
+    error handling because no one is watching the screen when they trip.</div></details>
+
+  <details class="qa"><summary><span class="qnum">14.</span>A bot worked yesterday and fails today with no code change. What's your first hypothesis?</summary>
+    <div class="ans">Something in its environment changed: the target application got an update (new UI/field), a
+    password expired, a certificate or session timed out, a popup/MOTD appeared, the machine rebooted/lost a mapped
+    drive, or input data has a new format. I reproduce, read the failure screenshot/log to see which step broke, and
+    compare the current screen to what the bot expects. Bots break from environment drift far more than from their own
+    logic.</div></details>
+
+  <details class="qa"><summary><span class="qnum">15.</span>How do you decide what to automate first when you have a backlog of candidates?</summary>
+    <div class="ans">Prioritise by value and feasibility: high-volume, repetitive, rule-based, stable processes with
+    clear ROI and low exception rates go first. I avoid automating a broken or constantly-changing process — fix or
+    standardise it first. A quick scoring of frequency × time-saved × stability ÷ build-effort surfaces the best
+    candidates and keeps automation from becoming a maintenance burden.</div></details>
+
+  <details class="qa"><summary><span class="qnum">16.</span>What is the difference between orchestration and a single scheduled job?</summary>
+    <div class="ans">A scheduled job runs one task at a time. Orchestration coordinates many tasks across systems
+    into a workflow with dependencies, branching, retries, and shared state — e.g., Airflow DAGs or Control-M flows.
+    Orchestration is what turns isolated jobs into a reliable end-to-end pipeline where each step knows its predecessors
+    and the whole flow has visibility and recovery.</div></details>
+
+  <details class="qa"><summary><span class="qnum">17.</span>Explain a DAG in the context of workflow tools like Airflow.</summary>
+    <div class="ans">A DAG (Directed Acyclic Graph) models tasks as nodes with directed dependency edges and no
+    cycles — so there's always a valid execution order and no circular waits. It lets the orchestrator run independent
+    branches in parallel, retry individual tasks, and resume from failures. The "acyclic" part guarantees the workflow
+    can't deadlock on itself.</div></details>
+
+  <details class="qa"><summary><span class="qnum">18.</span>How would you monitor a fleet of jobs so you catch failures before the business does?</summary>
+    <div class="ans">Layered monitoring: job status alerts (failures, long-running, SLA-at-risk), trend dashboards
+    for the whole stream, and "missing run" / heartbeat checks so a job that didn't start at all is caught — silence is
+    the dangerous failure. I'd add deadline alerts ("if file X isn't loaded by 7am, page") and route alerts by severity
+    so noise doesn't drown the signal.</div></details>
+
+  <details class="qa"><summary><span class="qnum">19.</span>What is alert fatigue and how do you fight it?</summary>
+    <div class="ans">Alert fatigue is when so many low-value alerts fire that operators start ignoring them — and
+    miss the real one. I fight it by alerting only on actionable conditions, tuning thresholds, deduping and grouping
+    related alerts, suppressing known-noise during maintenance, and adding clear runbook links so each alert means "do
+    this." Fewer, better alerts beat a flood.</div></details>
+
+  <details class="qa"><summary><span class="qnum">20.</span>Difference between PowerShell and Bash, and when would you reach for each?</summary>
+    <div class="ans">Bash is the default on Linux/Unix and excels at text streams, files, and chaining CLI tools.
+    PowerShell (Windows-native, also cross-platform) works with structured objects, not just text, and integrates
+    deeply with Windows, Active Directory, and .NET. I use Bash for Linux file/log/job automation and PowerShell for
+    Windows administration, AD, Exchange, and object-rich pipelines.</div></details>
+
+  <details class="qa"><summary><span class="qnum">21.</span>Write a quick one-liner concept to find and archive log files older than 7 days.</summary>
+    <div class="ans"><code>find /var/log/app -name "*.log" -mtime +7 -exec gzip {} \;</code> compresses logs older
+    than seven days; swap <code>gzip</code> for <code>rm</code> to delete or move them to an archive path. I'd run it via
+    cron/scheduler with logging and guardrails (absolute paths, a dry run first) so housekeeping never accidentally
+    deletes active files.</div></details>
+
+  <details class="qa"><summary><span class="qnum">22.</span>How do you parse a JSON API response in a script and act on a field?</summary>
+    <div class="ans">In Bash I'd pipe <code>curl</code> output to <code>jq</code> (e.g.,
+    <code>curl -s url | jq -r '.status'</code>); in PowerShell <code>Invoke-RestMethod</code> returns an object directly;
+    in Python <code>requests</code> + <code>response.json()</code>. Then I branch on the field and check the HTTP status
+    code first. I always handle the "field missing / not valid JSON / non-200" cases so a malformed response doesn't
+    silently break the flow.</div></details>
+
+  <details class="qa"><summary><span class="qnum">23.</span>What is a retry with exponential backoff and why use it?</summary>
+    <div class="ans">On a transient failure you retry after increasing delays (1s, 2s, 4s, …), ideally with jitter.
+    It's used because hammering a struggling or rate-limited service with instant retries makes things worse; backoff
+    gives it time to recover and spreads load. I also cap the attempts and only retry idempotent/transient errors — not
+    a 400 "bad request," which will fail forever.</div></details>
+
+  <details class="qa"><summary><span class="qnum">24.</span>How do you safely handle a job that processes an incoming file — what checks come first?</summary>
+    <div class="ans">Validate before processing: confirm the file is complete (size &gt; 0, stable, not still being
+    written — use a trigger/marker file or check the modified time), matches the expected name/format/record count or
+    checksum, and hasn't already been processed (track processed files). Only then load it, and move it to an
+    archive/processed folder on success or an error folder on failure so reruns are clean.</div></details>
+
+  <details class="qa"><summary><span class="qnum">25.</span>What is the risk of two instances of the same job running at once, and how do you prevent it?</summary>
+    <div class="ans">Concurrent runs can double-process data, corrupt shared files, or deadlock. I prevent it with a
+    lock — a lock file, a scheduler "single-instance/max-run=1" setting, or a DB advisory lock — so a second start
+    detects the first is active and exits or waits. This matters most for file loads and posting jobs where duplication
+    has real financial impact.</div></details>
+
+  <details class="qa"><summary><span class="qnum">26.</span>Explain version control and why automation scripts/bots belong in Git.</summary>
+    <div class="ans">Git tracks every change with history, authorship, and the ability to roll back, branch, and
+    review. Scripts and bot configs belong there because automation <em>is</em> production code — without version control
+    you can't tell what changed when a job suddenly breaks, can't review before deploy, and can't recover a known-good
+    version. It also enables CI/CD and auditability.</div></details>
+
+  <details class="qa"><summary><span class="qnum">27.</span>What is CI/CD and how does it apply to deploying automation safely?</summary>
+    <div class="ans">CI continuously integrates and tests code on each change; CD automates promotion/deployment.
+    For automation it means scripts/bots are linted and tested in lower environments, then promoted through dev → test →
+    prod via a controlled pipeline rather than hand-copying files to servers. That gives repeatable, auditable, reversible
+    deployments — fewer "it worked on my machine" surprises.</div></details>
+
+  <details class="qa"><summary><span class="qnum">28.</span>How do you handle timezones and Daylight Saving in scheduling?</summary>
+    <div class="ans">Standardise on a known reference (often UTC) and be explicit about each job's intended timezone.
+    DST is dangerous because a job set for a local time can skip or double-run on the change day. I confirm the scheduler's
+    timezone behaviour, avoid scheduling critical jobs in the 1–3 a.m. DST window, and validate calendars around the
+    switch dates. For global file exchanges, agreeing on UTC removes the ambiguity entirely.</div></details>
+
+  <details class="qa"><summary><span class="qnum">29.</span>What's the difference between a warning and an error in operations, and should both alert?</summary>
+    <div class="ans">An error means the task failed and needs action now; a warning flags something abnormal but
+    non-fatal (e.g., a record skipped, retry succeeded). Both can be useful, but they shouldn't be treated equally —
+    errors page someone, warnings go to a dashboard/digest for review. Treating warnings as pages causes fatigue;
+    ignoring them entirely lets small problems grow.</div></details>
+
+  <details class="qa"><summary><span class="qnum">30.</span>How would you document an automated process so anyone can operate it at 2 a.m.?</summary>
+    <div class="ans">A runbook covering: what the job does and why, schedule and dependencies, normal vs. abnormal
+    signals, exact recovery steps (rerun vs. restart vs. manual), escalation contacts, and validation to confirm success.
+    Plus where logs live and known issues. The test is whether a colleague who's never seen it can recover it from the doc
+    alone, without calling you.</div></details>
+
+  <details class="qa"><summary><span class="qnum">31.</span>What is a service account and why shouldn't bots run under a personal login?</summary>
+    <div class="ans">A service account is a non-human identity dedicated to an application/bot. Bots shouldn't use a
+    personal login because when that person changes their password, leaves, or their account locks, every bot breaks; it
+    also muddies audit (who did what) and over-grants access. Service accounts get scoped least-privilege rights, managed
+    password rotation, and clear ownership.</div></details>
+
+  <details class="qa"><summary><span class="qnum">32.</span>How do you approach automating a process that still has manual judgement steps?</summary>
+    <div class="ans">Split it: automate the deterministic, rule-based parts and leave a clean human-in-the-loop step
+    for the judgement, with the bot preparing everything and pausing for approval. Over time I'd capture the decision rules
+    to shrink the manual part. Trying to automate genuine judgement with brittle rules creates more exceptions than it
+    saves — so I'm honest about what should stay human, for now.</div></details>
+
+  <details class="qa"><summary><span class="qnum">33.</span>What metrics show whether an automation is actually healthy?</summary>
+    <div class="ans">Success rate, average and trending runtime (creep signals a problem), exception/retry rate,
+    SLA adherence, volume processed, and manual-intervention count. A bot that "succeeds" but needs a human nudge every
+    run isn't healthy. Trends matter more than a single run — rising runtime or exceptions predict the next outage.</div></details>
+
+  <details class="qa"><summary><span class="qnum">34.</span>Explain the difference between push and pull file transfers in automation.</summary>
+    <div class="ans">In a <strong>push</strong>, the source sends the file to the destination when it's ready
+    (event-driven, timely). In a <strong>pull</strong>, the consumer polls/fetches on a schedule. Push is more immediate
+    but the receiver must be ready; pull gives the consumer control and resilience if the source is intermittently
+    available. The choice affects how I detect "file didn't arrive" and where I add the alert.</div></details>
+
+  <details class="qa"><summary><span class="qnum">35.</span>A daily report job sometimes finishes before its source data is ready. How do you fix the race?</summary>
+    <div class="ans">Replace a time-based trigger with a dependency/event trigger — the report should wait on a
+    completion signal from the data load (a sentinel file, a status flag, or a scheduler dependency), not a clock guess.
+    If I must keep a time trigger, add a data-readiness pre-check that holds/retries until the expected records exist. Fix
+    the cause (the race), not the symptom (move the time later).</div></details>
+
+  <details class="qa"><summary><span class="qnum">36.</span>What is "self-healing" automation and give a practical example?</summary>
+    <div class="ans">Automation that detects a known failure and recovers without a human. Example: a watcher that,
+    on a service-down alert, verifies the condition, restarts the service, confirms health, and logs/notifies — only
+    escalating if recovery fails. It turns a 2 a.m. page into an audit entry. The key is conservative, well-scoped
+    triggers so it never "heals" the wrong thing.</div></details>
+
+  <details class="qa"><summary><span class="qnum">37.</span>How do you test an automation before it goes to production?</summary>
+    <div class="ans">In a representative lower environment with realistic data, including the nasty cases: empty
+    files, malformed records, duplicates, downstream timeouts, and concurrent runs. I verify both the happy path and that
+    failures behave safely (correct exit codes, retries, alerts, no partial corruption). I also test the recovery
+    procedure itself — an automation you can't safely rerun isn't done.</div></details>
+
+  <details class="qa"><summary><span class="qnum">38.</span>What is a "poison message/record" and how do you stop it blocking a queue?</summary>
+    <div class="ans">A poison record repeatedly fails processing (bad format, unhandled value) and, without
+    handling, can be retried forever and block everything behind it. The fix is to detect repeated failures, move it to an
+    error/dead-letter queue after N attempts, alert for manual review, and keep processing the rest. One bad record should
+    never stall the whole stream.</div></details>
+
+  <details class="qa"><summary><span class="qnum">39.</span>How do you handle logging in automation so it's useful but not overwhelming?</summary>
+    <div class="ans">Use log levels (DEBUG/INFO/WARN/ERROR), log key milestones and decisions with timestamps and a
+    run/correlation ID, and include enough context to diagnose without dumping sensitive data. Default to INFO in prod with
+    the ability to raise to DEBUG when investigating. Rotate and retain logs sensibly. Good logs let me reconstruct exactly
+    what a bot did on a given run without re-running it.</div></details>
+
+  <details class="qa"><summary><span class="qnum">40.</span>Difference between scaling an RPA solution by adding bots vs. re-engineering it?</summary>
+    <div class="ans">Adding bot runners/licences scales throughput of the same workflow — fine when the bottleneck
+    is volume and the design is sound. Re-engineering (API integration, server-side batch) is warranted when the bot is
+    fragile, expensive to license, or the UI path is the bottleneck. I weigh ongoing maintenance cost against build cost:
+    sometimes ten bots is a sign you should have built an integration.</div></details>
+
+  <details class="qa"><summary><span class="qnum">41.</span>What is change management and why can't an operator just tweak a production job freely?</summary>
+    <div class="ans">Change management is the controlled process for modifying production — request, review, approval,
+    scheduled window, and rollback plan. Operators can't freely tweak prod because untracked changes cause outages no one
+    can explain, break audit, and in a regulated firm violate controls. Standard changes can be pre-approved for speed, but
+    every change should be recorded and reversible.</div></details>
+
+  <details class="qa"><summary><span class="qnum">42.</span>How would you detect that a job's runtime is slowly creeping up over weeks?</summary>
+    <div class="ans">Track and trend runtime per run, not just pass/fail, and alert on deviation from a moving
+    baseline. Steady creep usually means growing data volume, a missing index, log/temp buildup, or resource contention.
+    Catching the trend lets me act before the job blows its SLA window — proactive, not reactive.</div></details>
+
+  <details class="qa"><summary><span class="qnum">43.</span>What's your approach when automation must interact with a system that's frequently down for maintenance?</summary>
+    <div class="ans">Make the automation aware of maintenance: check availability first, honour maintenance windows
+    (suppress alerts, hold rather than fail), use retries with backoff for transient unavailability, and queue work to
+    process when the system returns. The goal is graceful waiting instead of a flood of false-failure alerts every
+    maintenance window.</div></details>
+
+  <details class="qa"><summary><span class="qnum">44.</span>Explain the difference between stateless and stateful automation tasks.</summary>
+    <div class="ans">A stateless task carries no memory between runs — each run is self-contained and easy to retry or
+    parallelise. A stateful task depends on prior state (a running total, last-processed marker, an open session), so
+    reruns and concurrency need care to avoid corruption. Knowing which a job is tells me immediately how safely I can
+    rerun or scale it.</div></details>
+
+  <details class="qa"><summary><span class="qnum">45.</span>How do you ensure an automated data load is complete and correct, not just "finished"?</summary>
+    <div class="ans">Validate outcomes, not just exit codes: compare source vs. loaded record counts, run control
+    totals/checksums, check for rejects and that key fields aren't null, and confirm referential integrity. A job can
+    "succeed" having loaded 90% of rows. Reconciliation checks built into the job turn "it ran" into "it ran
+    correctly."</div></details>
+
+  <details class="qa"><summary><span class="qnum">46.</span>What is an SLA in operations terms and how does it shape your priorities?</summary>
+    <div class="ans">An SLA is a committed target — e.g., "settlement file loaded by 7:00 a.m." It shapes priorities by
+    telling me which job's delay actually hurts the business and by when. I track SLA-at-risk jobs, escalate before the
+    breach not after, and triage a job with a tight client/regulatory SLA ahead of one with hours of slack. SLAs convert a
+    pile of jobs into a ranked list.</div></details>
+
+  <details class="qa"><summary><span class="qnum">47.</span>How would you handle a one-off manual request to "just run this in production quickly"?</summary>
+    <div class="ans">Politely apply the controls: confirm what it does and its blast radius, get the right approval/
+    change record, review the exact command/script, run a read-only/dry check where possible, take a backup, and have
+    rollback ready — ideally with four-eyes. "Quick" production actions without controls are how the worst outages happen,
+    especially in finance. Speed is fine; skipping safety isn't.</div></details>
+
+  <details class="qa"><summary><span class="qnum">48.</span>What's the difference between monitoring a job's status and monitoring its business outcome?</summary>
+    <div class="ans">Status monitoring asks "did the job succeed?"; outcome monitoring asks "did the right business
+    result happen?" — e.g., the job succeeded but produced zero records, or the report has yesterday's date. Mature
+    operations monitor both, because a green job with a wrong outcome is more dangerous than a red one: nobody's
+    looking.</div></details>
+
+  <details class="qa"><summary><span class="qnum">49.</span>How do you decommission an automation safely when it's no longer needed?</summary>
+    <div class="ans">Confirm it's truly unused (check schedules, dependencies, who consumes its output), disable
+    rather than delete first and observe for a cycle, then remove the schedule, revoke its service-account access and
+    secrets, archive the code/config and documentation, and update the CMDB/runbooks. Pulling an automation that something
+    silently depended on is its own incident — so verify dependencies before retiring it.</div></details>
+
+  <details class="qa"><summary><span class="qnum">50.</span>You're handed an undocumented legacy job that "must not be touched." How do you build confidence to operate it?</summary>
+    <div class="ans">Treat it like reverse engineering: gather its schedule, inputs, outputs, and consumers; read
+    its logs across several runs to learn normal behaviour; map dependencies upstream and down; and identify what failure
+    looks like. I'd write the missing runbook from observation, test recovery in a safe copy if possible, and flag the
+    single-point-of-failure risk to drive proper documentation or replacement. You can operate what you understand, even
+    if you didn't build it.</div></details>
+</section>
+
+
+<!-- ============================ ASSOCIATE ENGINEER I — DATA OPERATIONS ============================ -->
+<section class="role" id="data-ops">
+  <div class="role-head">
+    <div class="reqid">REQ R-050262 · HYDERABAD</div>
+    <h2>Associate Engineer I — Data Operations</h2>
+    <p>The steward of LPL's data movement: building and running the pipelines that ingest, transform,
+       validate, and deliver trusted data to analytics, reporting, and downstream systems — and making
+       sure every number can be traced back to its source.</p>
+  </div>
+
+  <div class="story">
+    <h3>How to read this role — the story behind the title</h3>
+    <p>Think of data at LPL as a <strong>municipal water supply.</strong> Raw water (source data) arrives
+       from many reservoirs — custodians, market feeds, advisor systems. Your pipelines are the treatment
+       plant and distribution network: you filter out contaminants (bad records), treat the water to a
+       standard (transform &amp; conform), and pipe clean, drinkable water to every tap (reports, dashboards,
+       downstream apps). When someone says "the numbers look wrong," they're saying the water tastes off —
+       and you're the engineer who must trace it back through the pipes to the exact junction where it went
+       bad.</p>
+    <div class="lens">
+      <strong>The lens interviewers use:</strong> Data Ops is judged on <em>trust</em>. They want someone who
+      treats data quality, reconciliation, and lineage as first-class concerns — not as an afterthought. Can
+      you build a pipeline that's idempotent and restartable? Do you validate row counts and control totals,
+      not just "did it run"? Do you understand that in a broker-dealer a silently dropped or duplicated record
+      is a regulatory and financial problem, not a cosmetic one? They're hiring careful plumbing, not clever
+      one-off scripts.
+    </div>
+    <p>Frame answers around <strong>correctness and traceability</strong>: how you guarantee the data is
+       complete, accurate, and auditable from source to consumer.</p>
+    <p><strong>Good-to-have skills that level you up for this role:</strong></p>
+    <div class="skills">
+      <span>SQL (joins, windows, tuning)</span><span>Python (pandas, requests)</span>
+      <span>ETL / ELT design</span><span>Data warehousing &amp; dimensional modelling</span>
+      <span>Data quality &amp; reconciliation</span><span>Orchestration (Airflow)</span>
+      <span>File formats (CSV / JSON / Parquet)</span><span>AWS (S3, Glue, Redshift, Lambda)</span>
+      <span>Incremental &amp; CDC loads</span><span>Version control (Git)</span>
+      <span class="good">+ Spark / distributed processing</span>
+      <span class="good">+ dbt &amp; transformation-as-code</span>
+      <span class="good">+ Data lineage &amp; cataloguing</span>
+      <span class="good">+ Shell scripting &amp; cron/scheduling</span>
+      <span class="good">+ Financial-data literacy (positions, transactions, NAV)</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button data-act="expand">Expand all answers</button>
+    <button data-act="collapse">Collapse all</button>
+  </div>
+  <p class="setdesc">50 technical questions &amp; answers — pipelines, SQL, modelling, data quality,
+     cloud, and reconciliation.</p>
+
+  <details class="qa"><summary><span class="qnum">1.</span>What is the difference between ETL and ELT, and when do you choose each?</summary>
+    <div class="ans">ETL transforms data <em>before</em> loading into the target; ELT loads raw data first and
+    transforms inside the warehouse. ELT suits modern cloud warehouses (Redshift/Snowflake/BigQuery) that have cheap,
+    scalable compute and lets you keep raw data and re-transform. ETL still fits when you must cleanse/mask before
+    landing (compliance), or the target can't transform efficiently. The trend is ELT, but the choice depends on the
+    target's power and governance needs.</div></details>
+
+  <details class="qa"><summary><span class="qnum">2.</span>What is idempotency in a data pipeline and how do you achieve it?</summary>
+    <div class="ans">An idempotent pipeline produces the same result whether it runs once or five times — essential
+    because loads get retried. I achieve it with delete-then-insert per partition/load-date, MERGE/upsert on a business
+    key, or truncate-and-reload for full snapshots, plus tracking processed files/batches. Without it, a retry after a
+    mid-load failure double-counts rows — fatal for financial totals.</div></details>
+
+  <details class="qa"><summary><span class="qnum">3.</span>Explain the difference between a full load and an incremental load.</summary>
+    <div class="ans">A full load reloads the entire dataset each run — simple and self-correcting but expensive at
+    scale. An incremental load processes only new/changed records since the last run, identified by a watermark
+    (timestamp/ID) or CDC. Incremental is efficient but must handle late-arriving and updated records and track the
+    watermark reliably. I pick incremental for large, frequently-changing sources and full loads for small dimensions or
+    periodic reconciliation.</div></details>
+
+  <details class="qa"><summary><span class="qnum">4.</span>What is CDC (Change Data Capture) and why is it useful?</summary>
+    <div class="ans">CDC captures inserts/updates/deletes from a source as they happen — via DB transaction logs,
+    triggers, or timestamps — so downstream systems can replicate changes without full reloads. It's useful for
+    near-real-time sync, low source impact, and capturing deletes (which a simple timestamp watermark misses). Log-based
+    CDC is the most efficient because it reads the redo/WAL rather than querying the tables.</div></details>
+
+  <details class="qa"><summary><span class="qnum">5.</span>How do you handle a record that fails validation mid-load — drop it, fail the batch, or quarantine it?</summary>
+    <div class="ans">Generally quarantine: route the bad record to a reject/error table with the reason, continue
+    loading the good records, and alert with counts so it's visible and reconcilable. Dropping silently destroys
+    auditability; failing the whole batch for one bad row is often too blunt. But for critical fields or if rejects exceed
+    a threshold, I'd fail fast — the rule depends on the data's tolerance, agreed with the business.</div></details>
+
+  <details class="qa"><summary><span class="qnum">6.</span>What is a Slowly Changing Dimension and what's the difference between Type 1 and Type 2?</summary>
+    <div class="ans">An SCD handles changes to dimension attributes over time. <strong>Type 1</strong> overwrites the
+    old value — you keep only the current state, losing history. <strong>Type 2</strong> adds a new row with effective/
+    end dates and a current flag, preserving full history so you can report "as of" any point in time. Finance often
+    needs Type 2 (e.g., an advisor's branch over time) for accurate historical reporting.</div></details>
+
+  <details class="qa"><summary><span class="qnum">7.</span>Explain star schema vs snowflake schema.</summary>
+    <div class="ans">A star schema has a central fact table joined directly to denormalised dimension tables —
+    simple and fast for queries. A snowflake normalises dimensions into sub-tables, reducing redundancy but adding joins
+    and complexity. Star is usually preferred for analytics performance and clarity; snowflake when dimension storage or
+    integrity from normalisation matters. Most warehouses lean star for query speed.</div></details>
+
+  <details class="qa"><summary><span class="qnum">8.</span>What's the difference between a fact and a dimension table?</summary>
+    <div class="ans">A <strong>fact</strong> table holds measurable, numeric events — transactions, balances, trades —
+    at a defined grain, with foreign keys to dimensions. A <strong>dimension</strong> holds descriptive context —
+    account, advisor, security, date — that you filter and group by. Facts are the "how much/how many"; dimensions are the
+    "who/what/when/where." Defining the fact's grain correctly is the most important modelling decision.</div></details>
+
+  <details class="qa"><summary><span class="qnum">9.</span>How would you find records in source not present in target (and vice versa) for reconciliation?</summary>
+    <div class="ans">A full/anti join on the business key: <code>SELECT s.* FROM source s LEFT JOIN target t ON
+    s.key=t.key WHERE t.key IS NULL</code> finds missing-in-target; flip it for missing-in-source. Set operations like
+    <code>EXCEPT</code> work for identical schemas. Then I also compare control totals (counts and sum of key amounts) —
+    matching counts but mismatched sums reveals value-level corruption a key-only check would miss.</div></details>
+
+  <details class="qa"><summary><span class="qnum">10.</span>Write a query to get each account's most recent transaction.</summary>
+    <div class="ans">Use a window function: <code>SELECT * FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY account_id
+    ORDER BY txn_ts DESC) rn FROM txns) t WHERE rn = 1;</code>. <code>ROW_NUMBER</code> ranks each account's rows by time;
+    filtering <code>rn = 1</code> gives the latest per account. I'd use <code>RANK</code>/handle ties explicitly if two rows
+    share the same timestamp.</div></details>
+
+  <details class="qa"><summary><span class="qnum">11.</span>Difference between WHERE and HAVING.</summary>
+    <div class="ans"><code>WHERE</code> filters individual rows before aggregation; <code>HAVING</code> filters
+    groups after <code>GROUP BY</code> aggregation. So "transactions over $1000" is a <code>WHERE</code>, but "accounts
+    whose total exceeds $1M" is a <code>HAVING</code> on <code>SUM(amount)</code>. Putting an aggregate condition in
+    <code>WHERE</code> is a common error — it can't see the aggregate yet.</div></details>
+
+  <details class="qa"><summary><span class="qnum">12.</span>What is a window function and give a data-ops use case.</summary>
+    <div class="ans">A window function computes across a set of rows related to the current row without collapsing
+    them like <code>GROUP BY</code> does. Use cases: running balances (<code>SUM() OVER (ORDER BY date)</code>),
+    deduplication (<code>ROW_NUMBER</code>), period-over-period change (<code>LAG/LEAD</code>), and ranking. They're the
+    workhorse for analytics and dedup in pipelines because you keep row detail and the computed value.</div></details>
+
+  <details class="qa"><summary><span class="qnum">13.</span>Why use Parquet over CSV for a data lake?</summary>
+    <div class="ans">Parquet is columnar, compressed, and carries a schema. Columnar means queries read only the
+    columns they need (huge I/O savings on wide tables), compression shrinks storage, and predicate pushdown skips
+    irrelevant row groups. CSV is row-based, untyped, and bulky, with no schema or stats. For analytical workloads Parquet
+    is dramatically faster and cheaper; CSV remains useful for interchange and human readability.</div></details>
+
+  <details class="qa"><summary><span class="qnum">14.</span>What is partitioning in a data warehouse / lake and why does it matter?</summary>
+    <div class="ans">Partitioning splits data physically by a key — commonly date — so queries that filter on it scan
+    only relevant partitions (partition pruning) instead of the whole table. It speeds queries, makes incremental loads and
+    reprocessing of a single day cheap, and eases retention (drop old partitions). Over-partitioning (too many tiny files/
+    partitions) hurts, so the key and granularity must match query patterns.</div></details>
+
+  <details class="qa"><summary><span class="qnum">15.</span>What is data lineage and why is it critical in financial data ops?</summary>
+    <div class="ans">Lineage is the documented path of data from source through every transformation to its final
+    consumer. It's critical because when a report is wrong or a regulator asks "where did this number come from?", lineage
+    lets you trace it, assess impact of a source change, and prove controls. It turns "trust me" into "here's exactly how
+    this figure was derived."</div></details>
+
+  <details class="qa"><summary><span class="qnum">16.</span>How do you handle late-arriving data in an incremental pipeline?</summary>
+    <div class="ans">Don't rely on a naive "process today's records only." I use a watermark with a look-back window
+    to re-scan a recent period, key the load on the business event date (not arrival date), and upsert so late records
+    update the correct historical partition. I also reconcile periodically with a fuller load to catch anything missed.
+    Late data is normal in finance (corrections, T+ adjustments), so the design must expect it.</div></details>
+
+  <details class="qa"><summary><span class="qnum">17.</span>What's the difference between a primary key, a unique key, and a surrogate key?</summary>
+    <div class="ans">A primary key uniquely identifies a row and can't be null. A unique key also enforces
+    uniqueness but allows (typically one) null and isn't the chosen identifier. A surrogate key is a system-generated,
+    meaningless identifier (e.g., an auto-increment) used instead of a natural/business key — useful in warehouses for SCD
+    Type 2, stability when business keys change, and efficient joins.</div></details>
+
+  <details class="qa"><summary><span class="qnum">18.</span>How would you debug a pipeline that loaded fewer rows than the source had?</summary>
+    <div class="ans">Trace the count at each stage: extract count vs. source, after each transform/filter, and at
+    load. The stage where the count drops is the culprit — often an over-aggressive filter, a join that lost rows (inner
+    instead of left), deduplication removing legitimate rows, or rejects sent to an error table. I check the reject log and
+    the join keys for nulls/type mismatches.</div></details>
+
+  <details class="qa"><summary><span class="qnum">19.</span>What is a data contract and why is it useful between teams?</summary>
+    <div class="ans">A data contract is an agreed, versioned specification of a dataset's schema, semantics,
+    freshness, and quality guarantees between producer and consumer. It's useful because most pipeline breakages come from
+    upstream changes (a renamed column, a type change). A contract makes those changes explicit and breaking-change-aware,
+    so producers can't silently break consumers and pipelines can validate incoming data against the agreed shape.</div></details>
+
+  <details class="qa"><summary><span class="qnum">20.</span>Explain normalization and when you'd deliberately denormalize.</summary>
+    <div class="ans">Normalization organises data to remove redundancy and update anomalies (1NF→3NF) — ideal for
+    transactional (OLTP) systems where writes must stay consistent. I deliberately denormalize for analytics (OLAP):
+    duplicating attributes into wide tables/star schemas trades storage and some redundancy for far fewer joins and faster
+    reads. Right model for the workload — normalize to write, denormalize to read.</div></details>
+
+  <details class="qa"><summary><span class="qnum">21.</span>What are the key data-quality dimensions you'd check?</summary>
+    <div class="ans">Completeness (no missing required values/records), accuracy (matches reality/source),
+    consistency (agrees across systems), validity (conforms to format/range/domain), uniqueness (no unintended
+    duplicates), and timeliness (fresh enough). I build automated checks for each into the pipeline and alert on
+    breaches, because quality you don't measure is quality you don't have.</div></details>
+
+  <details class="qa"><summary><span class="qnum">22.</span>How do you handle schema drift when a source adds or changes a column?</summary>
+    <div class="ans">Detect it: compare incoming schema to the expected/contract and alert on drift rather than
+    silently ignoring or failing cryptically. For additive changes I can evolve the schema (new nullable column); for
+    breaking changes (renamed/retyped) I quarantine and coordinate with the source. Schema-on-read formats and a staging
+    layer that captures raw give room to adapt without losing data while I reconcile the change.</div></details>
+
+  <details class="qa"><summary><span class="qnum">23.</span>What is the difference between a data lake, a data warehouse, and a lakehouse?</summary>
+    <div class="ans">A data lake stores raw data of any structure cheaply (e.g., S3) — flexible but needs governance
+    to avoid a "swamp." A warehouse stores structured, modelled, query-optimised data for analytics. A lakehouse blends
+    them: lake-cost storage with warehouse features (ACID transactions, schema, performance) via table formats like Delta/
+    Iceberg. Many shops land raw in the lake and serve curated data warehouse-style.</div></details>
+
+  <details class="qa"><summary><span class="qnum">24.</span>How do you use Python pandas responsibly for data processing, and when is it the wrong tool?</summary>
+    <div class="ans">pandas is great for in-memory transformation, validation, and moderate data on a single
+    machine. It's the wrong tool when data exceeds memory or needs to scale — then I push the work into SQL/the warehouse
+    or use Spark. Responsibly: read in chunks, use correct dtypes, avoid row-by-row <code>apply</code> in favour of
+    vectorised ops, and never assume a multi-GB file fits in RAM.</div></details>
+
+  <details class="qa"><summary><span class="qnum">25.</span>What does Amazon S3 give you in a data pipeline, and what is a sensible layout?</summary>
+    <div class="ans">S3 is durable, cheap, scalable object storage — the typical landing and lake layer. A sensible
+    layout is zoned: <code>raw/</code> (immutable source copies), <code>staging/</code>, and <code>curated/</code>,
+    partitioned by source and date (e.g., <code>raw/custodian/dt=2026-06-14/</code>). That gives reprocessing from raw,
+    partition pruning, lifecycle/retention rules, and clear separation of trust levels.</div></details>
+
+  <details class="qa"><summary><span class="qnum">26.</span>What is AWS Glue and where does it fit?</summary>
+    <div class="ans">Glue is a managed ETL and catalog service: the Data Catalog stores table metadata/schemas (used
+    by Athena/Redshift Spectrum), crawlers infer schema from S3, and Glue jobs run serverless Spark/Python ETL. It fits when
+    you want managed, scalable transformation over S3 data without running your own cluster. The catalog is often the
+    central metadata store the whole AWS analytics stack reads from.</div></details>
+
+  <details class="qa"><summary><span class="qnum">27.</span>Redshift: what are distribution and sort keys and why do they matter?</summary>
+    <div class="ans">Redshift is an MPP columnar warehouse. The <strong>distribution key</strong> decides how rows
+    spread across nodes — choosing one that co-locates join keys avoids costly data shuffling, while a poor choice causes
+    skew (one node overloaded). The <strong>sort key</strong> orders data on disk so range/filter queries skip blocks
+    (zone maps). Getting both right is the biggest lever for Redshift query performance.</div></details>
+
+  <details class="qa"><summary><span class="qnum">28.</span>How would you orchestrate dependencies between extract, transform, and publish steps?</summary>
+    <div class="ans">With an orchestrator like Airflow modelling the steps as a DAG: each task declares its
+    upstream dependency, so transform waits for a successful extract and publish waits for validation to pass. I add
+    retries with backoff, sensors to wait for source files, SLAs/alerts, and idempotent tasks so reruns are safe. The DAG
+    makes the flow visible, recoverable, and resumable from the failed task.</div></details>
+
+  <details class="qa"><summary><span class="qnum">29.</span>What is backfilling and what must you be careful about?</summary>
+    <div class="ans">Backfilling is loading/reprocessing historical periods — e.g., after a bug fix or for a new
+    pipeline. Care points: it must be idempotent (don't duplicate), partition-scoped so you reprocess only affected dates,
+    resource-aware (it can be huge), and use the historical business logic/reference data as-of that period, not today's.
+    A careless backfill can double data or overwrite good history with wrong values.</div></details>
+
+  <details class="qa"><summary><span class="qnum">30.</span>How do you ensure a numeric financial total survives the pipeline exactly (no rounding drift)?</summary>
+    <div class="ans">Use exact decimal types (<code>DECIMAL/NUMERIC</code> with defined precision/scale), never
+    floats, for money. I avoid premature rounding, keep consistent scale through transforms, and validate with control
+    totals (sum at source = sum at target). Floating-point introduces tiny errors that accumulate across millions of rows —
+    unacceptable for financial figures, so exact arithmetic end-to-end is non-negotiable.</div></details>
+
+  <details class="qa"><summary><span class="qnum">31.</span>What is the difference between OLTP and OLAP systems?</summary>
+    <div class="ans">OLTP (transactional) handles many small, concurrent read/write operations — normalised,
+    optimised for fast single-row writes (the apps). OLAP (analytical) handles fewer, large, read-heavy aggregate queries —
+    denormalised/columnar, optimised for scanning and grouping (the warehouse). Data ops typically extracts from OLTP and
+    serves OLAP; you don't run heavy analytics directly on OLTP or it cripples the app.</div></details>
+
+  <details class="qa"><summary><span class="qnum">32.</span>How do you detect and handle duplicate records entering a pipeline?</summary>
+    <div class="ans">Define the business key that determines uniqueness, then detect dupes with
+    <code>GROUP BY key HAVING COUNT(*)&gt;1</code> or <code>ROW_NUMBER</code>. Handle by deduplicating to the correct
+    survivor (latest version, or per a rule), upserting on the key so re-sends don't multiply, and tracking source
+    file/batch IDs to reject whole re-deliveries. I also alert on dup rates — a spike often means an upstream re-send or a
+    join fan-out.</div></details>
+
+  <details class="qa"><summary><span class="qnum">33.</span>What causes a join to unexpectedly multiply rows (fan-out) and how do you prevent it?</summary>
+    <div class="ans">A join multiplies rows when the join key isn't unique on the "lookup" side — one fact row matches
+    many dimension rows, inflating counts and sums. I prevent it by ensuring dimension/lookup tables are unique on the join
+    key (or deduped to the right grain first), validating row counts before/after the join, and being explicit about the
+    grain. Silent fan-out is a top cause of overstated financial totals.</div></details>
+
+  <details class="qa"><summary><span class="qnum">34.</span>What is a watermark/high-water mark in incremental processing?</summary>
+    <div class="ans">It's the stored marker of "the latest point already processed" — a max timestamp or ID — so the
+    next run picks up only records beyond it. I persist it transactionally after a successful load, use a small overlap/
+    look-back to catch late or boundary records, and key on a reliable, monotonic column. A flaky watermark either skips
+    data (advanced too far) or reprocesses too much.</div></details>
+
+  <details class="qa"><summary><span class="qnum">35.</span>How do you secure sensitive data (PII/account numbers) in a pipeline?</summary>
+    <div class="ans">Encrypt in transit (TLS) and at rest, restrict access with least-privilege IAM/roles, and mask
+    or tokenize sensitive fields in non-production and where full values aren't needed. I keep audit logs of access, avoid
+    putting PII in logs, and apply retention/deletion policies. In finance this is governed by regulation, so controls and
+    auditability are part of the pipeline design, not an add-on.</div></details>
+
+  <details class="qa"><summary><span class="qnum">36.</span>What's the difference between a view, a materialized view, and a table?</summary>
+    <div class="ans">A table physically stores data. A view is a saved query that runs on access — always current but
+    recomputed each time. A materialized view stores the query's results physically and is refreshed on a schedule/trigger —
+    fast to read but can be stale between refreshes. I use materialized views to pre-compute expensive aggregates consumers
+    hit often, accepting controlled staleness for performance.</div></details>
+
+  <details class="qa"><summary><span class="qnum">37.</span>How do you decide whether a transformation belongs in SQL, Python, or Spark?</summary>
+    <div class="ans">SQL for set-based work close to the data (joins, aggregations, the warehouse does it best and
+    pushes down). Python for orchestration, API calls, complex per-record logic, and modest data. Spark when volume exceeds
+    a single machine and you need distributed processing. The principle: push transformation to where the data lives and use
+    the most scalable tool the volume demands.</div></details>
+
+  <details class="qa"><summary><span class="qnum">38.</span>What is referential integrity and how do you enforce it in a warehouse where constraints may be off?</summary>
+    <div class="ans">Referential integrity means every foreign key references an existing parent row. Warehouses often
+    disable enforced constraints for load speed, so I enforce it in the pipeline: validate that fact foreign keys exist in
+    dimensions, route orphans to a reject/"unknown member" handling, and run integrity checks post-load. An orphaned fact
+    (transaction with no matching account) silently breaks reports if not caught.</div></details>
+
+  <details class="qa"><summary><span class="qnum">39.</span>How would you reconcile data between a source system and the warehouse daily?</summary>
+    <div class="ans">Automated reconciliation: compare record counts and control totals (sum of key monetary fields)
+    per partition/day, and key-level diffs for critical entities. Mismatches trigger an alert with the breaking keys.
+    Counts match but totals don't = value corruption; totals match but counts don't = dup/missing rows. I log results so
+    there's an auditable daily proof the warehouse equals the source.</div></details>
+
+  <details class="qa"><summary><span class="qnum">40.</span>What is a surrogate-key lookup and why pre-load dimensions before facts?</summary>
+    <div class="ans">Facts store surrogate keys, so during fact load I look up each business key in the dimension to
+    get its surrogate. Dimensions load first so the keys exist when facts reference them; otherwise facts can't resolve and
+    you get orphans or failed lookups. For unmatched keys I insert an "unknown/late-arriving" dimension member rather than
+    dropping the fact, preserving the measure.</div></details>
+
+  <details class="qa"><summary><span class="qnum">41.</span>How do you make a pipeline observable so you know it's healthy?</summary>
+    <div class="ans">Emit operational metadata per run: row counts in/out/rejected, runtime, success/failure, and
+    data-quality check results, stored in a control/audit table and surfaced on a dashboard. Add freshness checks ("data is
+    current as of?") and alerting on anomalies (count far off baseline, runtime creep). Observability means I can answer
+    "did today's load run, complete, and look right?" without manually inspecting tables.</div></details>
+
+  <details class="qa"><summary><span class="qnum">42.</span>What is the difference between batch and streaming data processing?</summary>
+    <div class="ans">Batch processes data in scheduled chunks (e.g., nightly) — simpler, higher throughput, fine when
+    latency of hours is acceptable. Streaming processes events continuously as they arrive (Kafka/Kinesis + stream
+    processor) — for near-real-time needs like fraud or live dashboards, but more complex (ordering, windowing, state). I
+    choose by the freshness the business actually needs; most reporting is comfortably batch.</div></details>
+
+  <details class="qa"><summary><span class="qnum">43.</span>How do you handle nulls and default values during transformation?</summary>
+    <div class="ans">Be deliberate, not accidental. I distinguish "unknown" from "zero" (a null balance is not a zero
+    balance), use <code>COALESCE</code> only where a default is semantically correct, and avoid nulls silently breaking
+    joins or aggregations (<code>SUM</code> ignores nulls, but a null join key drops rows). I validate required fields and
+    decide per column whether null is valid, defaulted, or a reject condition.</div></details>
+
+  <details class="qa"><summary><span class="qnum">44.</span>What is an upsert (MERGE) and when do you use it?</summary>
+    <div class="ans">An upsert inserts new rows and updates existing ones in one operation, matched on a key —
+    <code>MERGE INTO target USING source ON key WHEN MATCHED THEN UPDATE WHEN NOT MATCHED THEN INSERT</code>. I use it for
+    incremental loads where records may be new or changed, and it's the backbone of idempotent loads: re-running updates the
+    same rows rather than duplicating them.</div></details>
+
+  <details class="qa"><summary><span class="qnum">45.</span>How would you optimize a query that's doing a full table scan on a large table?</summary>
+    <div class="ans">First read the execution plan to confirm where time goes. Then: add or use an appropriate index/
+    sort key on the filter/join columns, ensure the predicate is sargable (no functions wrapping the column, no implicit
+    type casts), partition-prune by filtering on the partition key, select only needed columns, and update statistics. If
+    it's an analytical scan, columnar storage + partitioning beats indexing.</div></details>
+
+  <details class="qa"><summary><span class="qnum">46.</span>What is a data catalog and why does it matter operationally?</summary>
+    <div class="ans">A data catalog inventories datasets with their schema, ownership, descriptions, lineage, and
+    quality/freshness. It matters because it makes data discoverable and trustworthy — engineers and analysts can find the
+    right table, understand its meaning, and see who owns it, instead of reverse-engineering tribal knowledge. It also
+    underpins governance and impact analysis when something changes.</div></details>
+
+  <details class="qa"><summary><span class="qnum">47.</span>A downstream report is stale this morning. How do you find why?</summary>
+    <div class="ans">Walk the chain backwards from the report: did the publish/refresh step run? Did the transform?
+    Did the source file/extract arrive on time and complete? I check the orchestrator run status, the control/audit table
+    for last successful load and freshness timestamp, and the source SLA. Usually it's a missing/late source file, a failed
+    upstream task that held dependents, or a refresh that didn't trigger — the lineage tells me which.</div></details>
+
+  <details class="qa"><summary><span class="qnum">48.</span>How do you version and deploy pipeline/transformation code safely?</summary>
+    <div class="ans">Keep all SQL/code in Git with peer review, test transformations against sample data in a lower
+    environment, and promote dev→test→prod through CI/CD rather than editing in place. I version schema changes (migrations)
+    and keep them backward-compatible where possible. This gives history, rollback, and the ability to explain exactly what
+    logic produced a number on a given date — important for audit.</div></details>
+
+  <details class="qa"><summary><span class="qnum">49.</span>What's your approach to handling a one-time data correction in production?</summary>
+    <div class="ans">Treat it like a controlled change: write the correcting statement, run a <code>SELECT</code> to
+    confirm the exact rows affected, snapshot/backup the before-image, wrap it in a transaction, get review/approval, and log
+    the change for audit. Where possible I fix it by re-running the corrected pipeline for the affected partition rather than
+    ad-hoc DML, so the correction is reproducible and the lineage stays intact.</div></details>
+
+  <details class="qa"><summary><span class="qnum">50.</span>How do you guarantee end-to-end that data delivered to a consumer is complete and accurate?</summary>
+    <div class="ans">Layered controls: validate at ingest (schema, required fields, counts), reconcile against source
+    (counts + control totals) after load, run data-quality assertions before publish, and only mark the dataset
+    "available/certified" once checks pass — consumers read the certified marker, not a half-loaded table. Plus audit
+    metadata and lineage so any figure is traceable. The principle: never publish data you haven't proven, and make that
+    proof automatic and visible.</div></details>
+</section>
+
+
+<!-- ============================ NETWORK SUPPORT ============================ -->
+<section class="role" id="net-support">
+  <div class="role-head">
+    <div class="reqid">INFRASTRUCTURE TRACK · NETWORK SUPPORT</div>
+    <h2>Network Support</h2>
+    <p>The connective tissue of LPL's platform. Modelled on LPL's own network roles (Cisco routing &amp;
+       switching, SD-WAN, DNS/DHCP/IPAM, and monitoring with SolarWinds, LiveNX and ThousandEyes), this
+       track builds you from fundamentals to incident-grade troubleshooting.</p>
+  </div>
+
+  <div class="story">
+    <h3>How to read this track — the story behind the questions</h3>
+    <p>A network engineer is the <strong>road network planner and the traffic cop combined.</strong> Every
+       packet is a vehicle; switches and routers are intersections and highways; DNS is the address book;
+       firewalls are the toll booths and checkpoints. When the business says "the app is slow" or "the
+       branch can't connect," they're describing a traffic jam — and your job is to know whether it's a
+       blocked road (link down), bad directions (routing/DNS), or a checkpoint turning cars away (ACL/
+       firewall).</p>
+    <div class="lens">
+      <strong>How interviewers (good technologists, not network purists) will read you:</strong> they want
+      to see <em>structured layered reasoning</em>. Can you walk the OSI/TCP-IP stack from physical to
+      application and isolate the failing layer with the right command and evidence? Do you reach for
+      <code>ping</code>, <code>traceroute</code>, packet captures, and monitoring data instead of guessing?
+      Do you restore first and root-cause after? The grading below mirrors how they escalate difficulty:
+      fundamentals → design-level depth → live scenarios.
+    </div>
+    <p>The 60 questions are organised into three graded sets so you can level up progressively.</p>
+    <div class="skills">
+      <span>OSI &amp; TCP/IP model</span><span>Subnetting / CIDR</span><span>Switching &amp; VLANs</span>
+      <span>Routing (static, OSPF, BGP)</span><span>DNS / DHCP / IPAM</span><span>NAT</span>
+      <span>SD-WAN</span><span>QoS</span><span>Packet capture (Wireshark/tcpdump)</span>
+      <span class="good">+ SolarWinds / LiveNX / ThousandEyes</span>
+      <span class="good">+ Cisco IOS CLI</span>
+      <span class="good">+ Wireless &amp; load balancing</span>
+      <span class="good">+ Automation (Python/Ansible for network)</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button data-act="expand">Expand all answers</button>
+    <button data-act="collapse">Collapse all</button>
+  </div>
+
+  <!-- SET 1 -->
+  <div class="setbar"><span class="badge b1">SET 1</span><h3>Basics to Mid-Complexity</h3></div>
+  <p class="setdesc">30 questions — fundamentals every network supporter must own cold.</p>
+
+  <details class="qa"><summary><span class="qnum">1.</span>What are the layers of the OSI model and why is the model useful in troubleshooting?</summary>
+    <div class="ans">Seven layers: Physical, Data Link, Network, Transport, Session, Presentation, Application. It's
+    useful because it lets you isolate faults layer by layer — check cable/link (L1/2), IP reachability (L3), ports/
+    connections (L4), then the application (L7). Naming the layer where something breaks makes troubleshooting systematic
+    and communication with other teams precise.</div></details>
+
+  <details class="qa"><summary><span class="qnum">2.</span>How does the TCP/IP model map to OSI?</summary>
+    <div class="ans">TCP/IP has four layers: Link (OSI L1–2), Internet (L3), Transport (L4), and Application (L5–7).
+    It's the practical model the internet actually runs on. The mapping matters because tools and protocols align to it —
+    IP at Internet, TCP/UDP at Transport, HTTP/DNS at Application.</div></details>
+
+  <details class="qa"><summary><span class="qnum">3.</span>What's the difference between a switch and a router?</summary>
+    <div class="ans">A switch operates at L2, forwarding frames within a LAN using MAC addresses and building a MAC
+    table. A router operates at L3, forwarding packets between networks using IP addresses and a routing table. Simply: a
+    switch connects devices in the same network; a router connects different networks and decides the best path between
+    them.</div></details>
+
+  <details class="qa"><summary><span class="qnum">4.</span>What is a VLAN and why use one?</summary>
+    <div class="ans">A VLAN is a logical segmentation of a switch into separate broadcast domains, so devices can be
+    grouped by function regardless of physical location. Benefits: smaller broadcast domains (less noise), security/
+    isolation (separate finance from guest traffic), and flexibility. Traffic between VLANs must be routed (L3), which is
+    where inter-VLAN routing or a router-on-a-stick comes in.</div></details>
+
+  <details class="qa"><summary><span class="qnum">5.</span>Explain a broadcast domain vs a collision domain.</summary>
+    <div class="ans">A collision domain is a segment where frames can collide (legacy hubs); modern switches give
+    each port its own collision domain, largely eliminating collisions. A broadcast domain is the set of devices that
+    receive each other's broadcasts — bounded by routers (or VLANs). Switches break up collision domains; routers (and
+    VLANs) break up broadcast domains.</div></details>
+
+  <details class="qa"><summary><span class="qnum">6.</span>What is an IP subnet mask and what does /24 mean?</summary>
+    <div class="ans">A subnet mask separates the network portion of an IP from the host portion. <code>/24</code> means
+    the first 24 bits are network (<code>255.255.255.0</code>), leaving 8 bits for hosts — 256 addresses, 254 usable
+    (one network, one broadcast). CIDR notation like /24 is just shorthand for how many leading bits are the network.</div></details>
+
+  <details class="qa"><summary><span class="qnum">7.</span>How many usable hosts are in a /26 network?</summary>
+    <div class="ans">A /26 leaves 6 host bits: 2^6 = 64 addresses, minus the network and broadcast addresses = 62
+    usable hosts. The mask is <code>255.255.255.192</code>. Quick rule: usable hosts = 2^(32−prefix) − 2.</div></details>
+
+  <details class="qa"><summary><span class="qnum">8.</span>What's the difference between a public and a private IP address?</summary>
+    <div class="ans">Private IPs (RFC 1918: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>,
+    <code>192.168.0.0/16</code>) are used inside organisations and aren't routable on the internet. Public IPs are globally
+    unique and routable. Devices with private IPs reach the internet via NAT, which translates them to a public address.</div></details>
+
+  <details class="qa"><summary><span class="qnum">9.</span>What is NAT and why is it used?</summary>
+    <div class="ans">Network Address Translation rewrites IP addresses (and often ports) as traffic crosses a
+    boundary. It's used to let many private hosts share one or few public IPs (PAT/overload), conserving scarce IPv4
+    addresses and hiding internal addressing. The router/firewall keeps a translation table to map return traffic back to
+    the right internal host.</div></details>
+
+  <details class="qa"><summary><span class="qnum">10.</span>What does DHCP do and what are the four steps of getting a lease?</summary>
+    <div class="ans">DHCP automatically assigns IP configuration (address, mask, gateway, DNS) to clients. The
+    process is <strong>DORA</strong>: Discover (client broadcasts), Offer (server proposes an address), Request (client
+    asks for it), Acknowledge (server confirms the lease). Without DHCP every device would need manual static
+    configuration.</div></details>
+
+  <details class="qa"><summary><span class="qnum">11.</span>What does DNS do and what's the difference between an A and a CNAME record?</summary>
+    <div class="ans">DNS resolves human names to IP addresses. An <strong>A record</strong> maps a hostname directly
+    to an IPv4 address (AAAA for IPv6). A <strong>CNAME</strong> is an alias pointing one name to another name, which then
+    resolves to an A record. Use A for the actual host, CNAME to alias many names to one canonical target.</div></details>
+
+  <details class="qa"><summary><span class="qnum">12.</span>What is a default gateway?</summary>
+    <div class="ans">It's the router a host sends traffic to when the destination is outside its own subnet. The
+    host compares the destination against its subnet mask; if it's local, it sends directly, otherwise it hands the packet
+    to the default gateway to route onward. A wrong or missing gateway means a host can talk locally but not reach other
+    networks.</div></details>
+
+  <details class="qa"><summary><span class="qnum">13.</span>What's the difference between TCP and UDP?</summary>
+    <div class="ans">TCP is connection-oriented and reliable — it establishes a session (three-way handshake),
+    guarantees ordered delivery, and retransmits lost data (HTTP, SSH, file transfer). UDP is connectionless and
+    fire-and-forget — lower overhead, no delivery guarantee (DNS, DHCP, VoIP, streaming). TCP trades speed for reliability;
+    UDP trades reliability for speed and low latency.</div></details>
+
+  <details class="qa"><summary><span class="qnum">14.</span>Describe the TCP three-way handshake.</summary>
+    <div class="ans">SYN → SYN-ACK → ACK. The client sends SYN with its initial sequence number; the server
+    replies SYN-ACK acknowledging it and sending its own sequence; the client ACKs. After this the connection is
+    established and data flows. Seeing repeated SYNs with no SYN-ACK in a capture points to a blocked port or unreachable
+    server.</div></details>
+
+  <details class="qa"><summary><span class="qnum">15.</span>What does ping test and what does TTL tell you?</summary>
+    <div class="ans">Ping uses ICMP echo request/reply to test L3 reachability and round-trip latency. TTL
+    (Time To Live) is decremented by each router hop; the returned TTL hints at how many hops away the host is and the OS
+    (common starting values 64, 128, 255). No reply could mean the host is down, unreachable, or ICMP is
+    filtered.</div></details>
+
+  <details class="qa"><summary><span class="qnum">16.</span>What does traceroute show and how does it work?</summary>
+    <div class="ans">Traceroute reveals the path (each router hop) to a destination and per-hop latency. It works
+    by sending packets with incrementing TTL: TTL=1 expires at the first router (which replies "time exceeded"), TTL=2 at
+    the second, and so on, mapping the route. It's the go-to for finding where along the path traffic is dropping or
+    slowing.</div></details>
+
+  <details class="qa"><summary><span class="qnum">17.</span>What is ARP and what problem does it solve?</summary>
+    <div class="ans">ARP (Address Resolution Protocol) maps a known IP address to its MAC address on a local
+    network. When a host wants to send to a local IP, it broadcasts "who has this IP?"; the owner replies with its MAC, and
+    the sender caches it. It bridges L3 addressing to L2 delivery — without ARP, hosts couldn't frame packets to local
+    neighbours.</div></details>
+
+  <details class="qa"><summary><span class="qnum">18.</span>What's the difference between a static and a dynamic route?</summary>
+    <div class="ans">A static route is manually configured and doesn't adapt — simple and predictable, good for
+    small or stub networks, but no automatic failover. A dynamic route is learned via a routing protocol (OSPF, BGP) that
+    adapts to topology changes automatically. Large networks use dynamic routing for resilience and scale; static routes
+    for specific, stable paths.</div></details>
+
+  <details class="qa"><summary><span class="qnum">19.</span>What is a routing table and what is the longest-prefix match?</summary>
+    <div class="ans">A routing table lists known destination networks and the next hop/interface to reach each. When
+    multiple routes match a destination, the router uses the <strong>longest prefix match</strong> — the most specific
+    route (largest mask) wins. So a packet to 10.1.1.5 prefers a <code>10.1.1.0/24</code> route over a
+    <code>10.0.0.0/8</code> route.</div></details>
+
+  <details class="qa"><summary><span class="qnum">20.</span>What is the difference between OSPF and BGP at a high level?</summary>
+    <div class="ans">OSPF is an interior gateway protocol (IGP) — a link-state protocol used <em>within</em> an
+    organisation, fast-converging and metric-based on link cost. BGP is the path-vector protocol that routes
+    <em>between</em> autonomous systems (the internet/WAN), policy-driven and built for scale and control rather than raw
+    speed. OSPF for inside, BGP for between/edge.</div></details>
+
+  <details class="qa"><summary><span class="qnum">21.</span>What is a VLAN trunk and what is 802.1Q?</summary>
+    <div class="ans">A trunk is a switch link that carries multiple VLANs between switches (or to a router).
+    <strong>802.1Q</strong> is the standard that tags each frame with its VLAN ID so the receiving device knows which VLAN
+    it belongs to. Access ports carry one untagged VLAN; trunk ports carry many tagged VLANs.</div></details>
+
+  <details class="qa"><summary><span class="qnum">22.</span>What is Spanning Tree Protocol and what does it prevent?</summary>
+    <div class="ans">STP prevents L2 loops in a switched network with redundant links by blocking redundant paths,
+    leaving a single active loop-free topology, and re-activating a backup path if the active one fails. Loops are
+    catastrophic at L2 (broadcast storms) because frames have no TTL, so STP is essential wherever switches have redundant
+    connections.</div></details>
+
+  <details class="qa"><summary><span class="qnum">23.</span>What is the difference between half and full duplex, and what is a duplex mismatch?</summary>
+    <div class="ans">Half duplex sends or receives one at a time; full duplex does both simultaneously. A duplex
+    mismatch (one side full, other half) causes late collisions, errors, and terrible throughput while the link still shows
+    "up." It's a classic cause of a mysteriously slow link — check interface counters for CRC/collision errors and that
+    both ends agree (ideally both auto-negotiate).</div></details>
+
+  <details class="qa"><summary><span class="qnum">24.</span>What are common interface errors (CRC, input errors) telling you?</summary>
+    <div class="ans">CRC errors mean frames arrived corrupted — usually a physical issue: bad cable, faulty SFP,
+    duplex mismatch, or interference. Input/runt/giant errors and increasing drops point to L1/L2 problems or congestion.
+    On Cisco, <code>show interface</code> counters are the first stop when a link is flaky — rising errors localise the
+    fault to the physical layer.</div></details>
+
+  <details class="qa"><summary><span class="qnum">25.</span>What is MTU and what happens when it's misconfigured?</summary>
+    <div class="ans">MTU is the largest packet size an interface forwards without fragmenting (typically 1500 bytes
+    on Ethernet). A mismatch or a path that can't carry the size — common with tunnels/VPNs adding overhead — causes
+    fragmentation or, if "don't fragment" is set and PMTUD is blocked, silently dropped large packets. Symptoms: small
+    pings work but large transfers/HTTPS hang.</div></details>
+
+  <details class="qa"><summary><span class="qnum">26.</span>What is QoS and why does it matter for voice/video?</summary>
+    <div class="ans">Quality of Service prioritises certain traffic when the link is congested, using classification
+    and queuing so latency-sensitive traffic (voice, video) gets low delay and jitter ahead of bulk transfers. Without QoS,
+    a large file copy can starve a call and cause choppy audio. QoS doesn't add bandwidth — it allocates it by
+    priority.</div></details>
+
+  <details class="qa"><summary><span class="qnum">27.</span>What's the difference between latency, jitter, and packet loss?</summary>
+    <div class="ans">Latency is the delay for a packet to travel one way/round-trip. Jitter is the variation in
+    that latency between packets. Packet loss is packets that never arrive. Voice/video tolerate some latency but are very
+    sensitive to jitter and loss; bulk transfers care mostly about loss (it triggers TCP retransmits and slows
+    throughput). Each points to different causes.</div></details>
+
+  <details class="qa"><summary><span class="qnum">28.</span>What is SD-WAN and what advantage does it give over traditional WAN?</summary>
+    <div class="ans">SD-WAN abstracts the WAN into a software-controlled overlay that can use multiple transports
+    (MPLS, broadband, LTE) and steer application traffic over the best path by policy. Advantages: centralised management,
+    automatic failover, application-aware routing, and cheaper bandwidth (broadband alongside MPLS). It's how modern firms
+    connect branches resiliently — directly relevant to LPL's WAN.</div></details>
+
+  <details class="qa"><summary><span class="qnum">29.</span>What network monitoring would you put in place, and what do tools like SolarWinds or ThousandEyes give you?</summary>
+    <div class="ans">SNMP/flow-based monitoring for device health, interface utilisation, and up/down (SolarWinds);
+    flow analysis for who's using bandwidth (LiveNX/NetFlow); and synthetic/path monitoring across internet and SaaS
+    (ThousandEyes) to see hop-by-hop where degradation occurs — even on networks you don't own. Together they give
+    proactive alerting and the evidence to prove whether a problem is internal or with a provider.</div></details>
+
+  <details class="qa"><summary><span class="qnum">30.</span>Walk through a basic "I can't reach a website" troubleshooting flow.</summary>
+    <div class="ans">Layer up: is the NIC/link up and do I have an IP (not APIPA)? Can I ping the default gateway
+    (local L2/L3 ok)? Can I ping a public IP like 8.8.8.8 (routing/internet ok)? Can I resolve the name with
+    <code>nslookup</code> (DNS ok)? Can I reach the port (<code>telnet host 443</code>)? Each step isolates the failing
+    layer — link, IP, routing, DNS, or the service itself.</div></details>
+
+
+  <!-- SET 2 -->
+  <div class="setbar"><span class="badge b2">SET 2</span><h3>More Complex</h3></div>
+  <p class="setdesc">20 questions — design-level depth, protocol behaviour, and harder troubleshooting.</p>
+
+  <details class="qa"><summary><span class="qnum">31.</span>Explain how OSPF builds its view of the network and reaches convergence.</summary>
+    <div class="ans">OSPF routers form adjacencies, exchange Link-State Advertisements describing their links/costs, and
+    build an identical Link-State Database for the area. Each then runs the Dijkstra/SPF algorithm to compute the shortest
+    path tree to every destination by cumulative cost. Convergence is reached when all routers share a consistent LSDB and
+    have recalculated routes after a change — fast because only the changed LSA is flooded.</div></details>
+
+  <details class="qa"><summary><span class="qnum">32.</span>Why are OSPF areas used and what is the role of area 0?</summary>
+    <div class="ans">Areas limit the scope of LSA flooding and SPF computation, so a topology change in one area
+    doesn't force every router everywhere to recompute — improving scale and stability. <strong>Area 0 (the backbone)</strong>
+    is mandatory; all other areas must connect to it, and inter-area traffic transits the backbone. Area types (stub,
+    NSSA) further reduce LSAs injected into edge areas.</div></details>
+
+  <details class="qa"><summary><span class="qnum">33.</span>How does BGP choose the best path, and name a couple of key attributes.</summary>
+    <div class="ans">BGP evaluates a series of attributes in order until one path wins. Key ones: highest
+    <strong>Weight</strong> (Cisco-local), highest <strong>Local Preference</strong> (org-wide exit preference), shortest
+    <strong>AS-Path</strong>, then origin, MED, and eBGP over iBGP. In practice engineers tune Local Preference for inbound/
+    outbound path control and prepend AS-Path to make a path less attractive. It's policy, not just shortest distance.</div></details>
+
+  <details class="qa"><summary><span class="qnum">34.</span>What is the difference between eBGP and iBGP, and what is the iBGP full-mesh problem?</summary>
+    <div class="ans">eBGP runs between different autonomous systems; iBGP runs between routers in the same AS to carry
+    external routes across it. iBGP doesn't re-advertise routes learned from one iBGP peer to another (loop prevention), so
+    all iBGP routers must be fully meshed — which scales as n² sessions. Route reflectors or confederations solve this by
+    relaxing the full-mesh requirement.</div></details>
+
+  <details class="qa"><summary><span class="qnum">35.</span>Explain First Hop Redundancy (HSRP/VRRP) and why it matters.</summary>
+    <div class="ans">FHRP lets two or more routers share a virtual IP/MAC that acts as the gateway, so if the active
+    router fails, the standby takes over the virtual IP transparently — hosts keep using the same gateway address with no
+    reconfiguration. HSRP is Cisco's, VRRP the open standard. It removes the default gateway as a single point of failure,
+    essential in any resilient design.</div></details>
+
+  <details class="qa"><summary><span class="qnum">36.</span>What is asymmetric routing and why can it break stateful devices?</summary>
+    <div class="ans">Asymmetric routing is when traffic takes one path outbound and a different path on return. It
+    breaks stateful firewalls/NAT that expect to see both directions of a flow — the return path's device never saw the SYN,
+    so it drops the "out of state" packet. You diagnose it with flow analysis/traceroute both ways and fix it by ensuring
+    symmetry, state sharing, or policy-based routing.</div></details>
+
+  <details class="qa"><summary><span class="qnum">37.</span>How does Path MTU Discovery work and what commonly breaks it?</summary>
+    <div class="ans">PMTUD finds the smallest MTU along a path: the sender marks packets "don't fragment," and a router
+    that can't forward a too-large packet returns an ICMP "fragmentation needed" with the allowed size, so the sender shrinks
+    its segments. It breaks when firewalls block that ICMP message — the sender never learns to shrink, large packets are
+    silently dropped, and connections hang (the classic "small pages load, large downloads stall"). MSS clamping is a common
+    fix.</div></details>
+
+  <details class="qa"><summary><span class="qnum">38.</span>What is TCP windowing and how does it relate to throughput on high-latency links?</summary>
+    <div class="ans">The TCP window is how much unacknowledged data can be in flight. Throughput is bounded by
+    window size ÷ round-trip time, so on a high-latency (long fat) link a small window severely limits speed even with huge
+    bandwidth. Window scaling enlarges the window to fill the bandwidth-delay product. This is why a transcontinental link
+    can be "fast" yet a single transfer crawls without proper scaling/tuning.</div></details>
+
+  <details class="qa"><summary><span class="qnum">39.</span>How does inter-VLAN routing work and what's a "router-on-a-stick"?</summary>
+    <div class="ans">VLANs are separate L3 networks, so traffic between them must be routed. A router-on-a-stick uses a
+    single trunk link to a router with subinterfaces, one per VLAN, each as that VLAN's gateway. Modern designs instead use a
+    L3 switch with Switched Virtual Interfaces (SVIs) for line-rate inter-VLAN routing. Either way, something at L3 must own a
+    gateway in each VLAN.</div></details>
+
+  <details class="qa"><summary><span class="qnum">40.</span>Explain EtherChannel/link aggregation and why STP doesn't block its members.</summary>
+    <div class="ans">EtherChannel bundles multiple physical links into one logical link for more bandwidth and
+    redundancy, load-balancing flows across members. STP treats the bundle as a single logical port, so it doesn't see the
+    parallel members as a loop and won't block them. Negotiation uses LACP (standard) or PAgP (Cisco); mismatched config on
+    the two ends is a common cause of a bundle not forming.</div></details>
+
+  <details class="qa"><summary><span class="qnum">41.</span>What is the difference between a Layer 2 and a Layer 3 VPN, and where does IPsec fit?</summary>
+    <div class="ans">An L2 VPN extends a broadcast domain across sites (the sites appear on the same LAN); an L3 VPN
+    routes between sites as separate networks (e.g., MPLS L3VPN). IPsec is a suite that authenticates and encrypts IP traffic,
+    commonly building secure tunnels over the internet (site-to-site or remote access). SD-WAN typically uses IPsec overlays
+    across whatever transport is available.</div></details>
+
+  <details class="qa"><summary><span class="qnum">42.</span>How would you use NetFlow/flow data to investigate a saturated WAN link?</summary>
+    <div class="ans">Flow data (NetFlow/IPFIX via LiveNX or similar) shows conversations — source, destination, port,
+    and volume — so I can see <em>which</em> hosts/applications are consuming the link, not just that it's full. I'd identify
+    the top talkers and the application, determine if it's legitimate (a backup running in business hours), and act: reschedule
+    it, apply QoS, or rate-limit. Interface counters tell you it's full; flow data tells you why.</div></details>
+
+  <details class="qa"><summary><span class="qnum">43.</span>What is split-horizon DNS and when is it used?</summary>
+    <div class="ans">Split-horizon (split-brain) DNS returns different answers depending on where the query comes
+    from — internal clients get the private/internal IP for a name, external clients get the public IP. It's used so internal
+    users reach a service directly while external users go via the public/edge path. Misconfiguration causes the classic
+    "works from outside, fails inside" (or vice versa) for the same hostname.</div></details>
+
+  <details class="qa"><summary><span class="qnum">44.</span>Walk through what happens, network-wise, when a user loads an internal HTTPS app by name.</summary>
+    <div class="ans">The client resolves the name via DNS (possibly split-horizon) to an IP, ARPs for the gateway if
+    the IP is off-subnet, and the packet is routed hop-by-hop (longest-prefix match) toward the server, perhaps via SD-WAN/
+    firewall with NAT and ACL checks. A TCP three-way handshake opens port 443, then the TLS handshake negotiates encryption,
+    and finally HTTP requests flow. A failure at any of those stages produces a distinct symptom you can isolate.</div></details>
+
+  <details class="qa"><summary><span class="qnum">45.</span>How do you detect and locate a network loop?</summary>
+    <div class="ans">Symptoms: sudden 100% CPU on switches, MAC flapping between ports, broadcast storm, and
+    widespread slowness/outage. I'd check <code>show spanning-tree</code> for topology changes, look for MAC address flapping
+    log messages, and trace which ports show the flap to find the redundant link STP failed to block (often a mis-cabled or
+    unmanaged switch). Storm control and BPDU guard help prevent recurrence.</div></details>
+
+  <details class="qa"><summary><span class="qnum">46.</span>What is a maintenance/change risk you watch for when modifying a live routing config?</summary>
+    <div class="ans">Locking yourself out or black-holing traffic. I use a change window, have console/out-of-band
+    access as a fallback, stage and review the config, and use safeguards like <code>reload in</code> (commit-confirm) so the
+    device reverts if I lose access. I change one thing at a time, verify routing/neighbor state after each step, and keep a
+    rollback ready. Routing mistakes propagate fast and wide.</div></details>
+
+  <details class="qa"><summary><span class="qnum">47.</span>How does DHCP work across subnets, and what is a DHCP relay?</summary>
+    <div class="ans">DHCP discovery is a broadcast, which routers don't forward, so a server on another subnet would
+    never hear it. A <strong>DHCP relay (ip helper-address)</strong> on the router/L3 switch catches the broadcast and
+    unicasts it to the DHCP server, then relays the reply back. So one central DHCP server can serve many subnets — a missing
+    or wrong helper address is why a whole VLAN suddenly can't get addresses.</div></details>
+
+  <details class="qa"><summary><span class="qnum">48.</span>What's the difference between SNMP polling and SNMP traps, and where do syslog/streaming telemetry fit?</summary>
+    <div class="ans">Polling means the monitoring system periodically asks devices for values (utilisation, status).
+    Traps are unsolicited alerts the device pushes when an event occurs (interface down) — faster but can be lost (UDP).
+    Syslog streams event/log messages for analysis. Modern model-driven streaming telemetry pushes data continuously at high
+    resolution, overcoming polling gaps. A good setup combines polling for trends, traps/telemetry for real-time, and syslog
+    for events.</div></details>
+
+  <details class="qa"><summary><span class="qnum">49.</span>How can network automation (Python/Ansible) reduce outages?</summary>
+    <div class="ans">It makes changes consistent, reviewable, and repeatable instead of hand-typed per device —
+    eliminating the typos and config drift that cause outages. Templated, version-controlled configs, pre/post-change
+    validation, and automated audits catch deviations before they bite. It also speeds bulk changes safely (push the same
+    verified change to 200 switches) and enables rollback. Automation turns risky manual edits into governed deployments.</div></details>
+
+  <details class="qa"><summary><span class="qnum">50.</span>How do you read a packet capture to confirm whether a problem is network or application?</summary>
+    <div class="ans">In Wireshark/tcpdump I check: does the TCP handshake complete (network/firewall ok)? Are there
+    retransmissions, dup ACKs, or zero-window (network loss or a slow receiver)? How long between the client's request and the
+    server's response (server/app slowness, not network)? RSTs (something actively refusing/resetting)? If packets flow cleanly
+    but the server is slow to answer, it's the application; if there's loss/retransmits or no handshake, it's the
+    network.</div></details>
+
+  <!-- SET 3 -->
+  <div class="setbar"><span class="badge b3">SET 3</span><h3>Scenario-Based</h3></div>
+  <p class="setdesc">10 real-world incident scenarios — show structured reasoning, not just facts.</p>
+
+  <details class="qa"><summary><span class="qnum">51.</span>Scenario: A whole branch office suddenly loses all connectivity to head office. Where do you start?</summary>
+    <div class="ans">Scope first: is it all services or one, just this branch or others too? I check the branch WAN
+    link/SD-WAN edge status in monitoring — is the circuit down or the tunnel? If the link is up, I verify routing/BGP or
+    SD-WAN path state and whether failover to a secondary transport occurred. I confirm with the carrier if it's a circuit
+    issue. Meanwhile I communicate impact and ETA. The decision tree: link down → carrier/failover; link up but no traffic →
+    routing/tunnel/firewall.</div></details>
+
+  <details class="qa"><summary><span class="qnum">52.</span>Scenario: Users report the app is "slow" only in the afternoon. How do you investigate?</summary>
+    <div class="ans">Time-correlated slowness screams congestion or a scheduled load. I pull interface utilisation
+    and flow data for that window to see if a link saturates and which application/host drives it — often a backup, large file
+    sync, or report job overlapping business hours. I check latency/jitter trends and queue drops. Fix: reschedule the bulk
+    job, apply QoS to protect the app, or add capacity. Evidence (flows + utilisation graphs) turns "slow" into a named
+    cause.</div></details>
+
+  <details class="qa"><summary><span class="qnum">53.</span>Scenario: A new server can ping by IP but not by hostname. What's wrong?</summary>
+    <div class="ans">Connectivity (L3) is fine, so it's name resolution. I check the server's configured DNS servers,
+    test <code>nslookup hostname</code> against them, and verify the DNS record actually exists and is correct. Could be a
+    missing/incorrect A record, the wrong DNS suffix/search domain, or pointing at the wrong DNS server. "Ping IP works, name
+    doesn't" is almost always DNS, occasionally a hosts-file or split-horizon issue.</div></details>
+
+  <details class="qa"><summary><span class="qnum">54.</span>Scenario: Half the users on a VLAN can't get an IP address. Walk me through it.</summary>
+    <div class="ans">Some get addresses, some don't → likely DHCP scope exhaustion. I check the DHCP server's pool
+    utilisation for that scope — if it's full (too small a range, or leases not expiring, or a rogue consumer), new clients
+    fail and self-assign APIPA (169.254.x.x). Fixes: enlarge the scope, shorten lease time, or find what's consuming leases. I'd
+    also confirm the relay/helper-address is correct if it were the whole VLAN, but "half" points to exhaustion.</div></details>
+
+  <details class="qa"><summary><span class="qnum">55.</span>Scenario: After a switch was replaced, one VLAN can't talk to another VLAN. What do you check?</summary>
+    <div class="ans">Inter-VLAN traffic needs L3 routing and correct trunking. On the new switch I verify the trunk to
+    the uplink carries both VLANs (allowed VLAN list, 802.1Q tagging matches), the VLANs exist in the VLAN database, and the
+    SVIs/gateways are present and up. A common replacement miss is a trunk pruned to the wrong VLANs or a missing/incorrect SVI.
+    I'd test gateway reachability from a host in each VLAN to localise it.</div></details>
+
+  <details class="qa"><summary><span class="qnum">56.</span>Scenario: A site-to-site VPN tunnel keeps dropping every few hours. How do you diagnose?</summary>
+    <div class="ans">Periodic drops suggest a negotiation/timer issue. I check both ends' logs around the drop time for
+    IKE/IPsec rekey failures, mismatched lifetimes (Phase 1/2 timers differ so they rekey out of sync), or dead-peer-detection
+    triggering on packet loss. I also rule out the underlying transport flapping. Fix is usually aligning the crypto/lifetime
+    parameters on both peers or stabilising the link. The rhythm of the drops (matching a rekey interval) is the
+    clue.</div></details>
+
+  <details class="qa"><summary><span class="qnum">57.</span>Scenario: A file transfer to a partner is extremely slow, but ping latency looks fine. Why?</summary>
+    <div class="ans">Low latency rules out gross distance/congestion, so I suspect packet loss with TCP, a too-small
+    window for the bandwidth-delay product, or an MTU/MSS issue causing retransmits. A capture would show retransmissions or
+    zero-window. On a long-distance link, lack of window scaling caps a single flow regardless of bandwidth. Fixes: enable/tune
+    window scaling, clamp MSS, or resolve the loss. Throughput ≠ latency — a clean ping can hide a window or loss
+    problem.</div></details>
+
+  <details class="qa"><summary><span class="qnum">58.</span>Scenario: Monitoring shows a core link at 100% but users aren't complaining yet. What do you do?</summary>
+    <div class="ans">Act before it becomes an incident. I use flow data to identify what's consuming it — if it's a
+    legitimate but mistimed bulk transfer/backup, I reschedule or rate-limit it; if it's unexpected, I investigate for a loop,
+    misconfiguration, or anomaly. I check whether a redundant path can share load and whether QoS is protecting critical apps. I
+    also note it for capacity planning. Saturation with no complaints is a warning, not an all-clear.</div></details>
+
+  <details class="qa"><summary><span class="qnum">59.</span>Scenario: Intermittent packet loss to a SaaS app, but your internal network looks healthy. How do you prove where the problem is?</summary>
+    <div class="ans">This is where path monitoring (ThousandEyes) earns its keep: a hop-by-hop view across the internet
+    shows whether loss/latency starts inside our network, at our ISP, or in the provider/SaaS path — so I can prove it's not us.
+    I'd correlate timestamps, run traceroutes during the loss, and gather evidence to open an informed ticket with the ISP/SaaS
+    vendor rather than guessing. The skill is producing proof of the responsible segment.</div></details>
+
+  <details class="qa"><summary><span class="qnum">60.</span>Scenario: A routine change caused a major outage. Walk me through your response and follow-up.</summary>
+    <div class="ans">Restore first: roll back the change immediately rather than debugging live, using out-of-band
+    access if I'm locked out, and confirm service recovers. Communicate status to stakeholders throughout. Once stable, run a
+    blameless RCA — what the change was, why it caused the outage, why testing/review missed it — and define corrective actions:
+    better pre-change validation, a lab test, commit-confirm/auto-rollback, and an updated change procedure. The goal is service
+    back fast, then prevent the same class of failure recurring.</div></details>
+</section>
+
+
+<!-- ============================ NETWORK SECURITY ============================ -->
+<section class="role" id="net-security">
+  <div class="role-head">
+    <div class="reqid">INFRASTRUCTURE TRACK · NETWORK SECURITY</div>
+    <h2>Network Security</h2>
+    <p>Defending LPL's network and data. Modelled on LPL's security-focused roles (firewalls, secured
+       networks, IAM/SailPoint, and security architecture), this track grades you from core concepts to
+       advanced defence to live incident response.</p>
+  </div>
+
+  <div class="story">
+    <h3>How to read this track — the story behind the questions</h3>
+    <p>If network support builds the roads, <strong>network security is the entire protection system —
+       border control, locks, alarms, CCTV, and the rapid-response team.</strong> In a broker-dealer the
+       "buildings" hold client money and regulated data, so the threat model is serious: you assume
+       attackers are probing constantly, insiders can err, and any single control can fail. Your mindset is
+       <em>defence in depth</em> — never one wall, always layers — and <em>least privilege</em> — every
+       door opens for exactly who needs it and no one else.</p>
+    <div class="lens">
+      <strong>How interviewers will read you:</strong> they're testing whether you think like a defender, not
+      just whether you can define a firewall. Do you reason about confidentiality, integrity, and availability?
+      Do you balance security against business operation (a control nobody can work with gets bypassed)? Under
+      a live incident, can you follow <em>contain → eradicate → recover → learn</em> without destroying the
+      evidence you'll need? They want calm, layered, risk-based judgement.
+    </div>
+    <p>The 60 questions are organised into three graded sets to build you up progressively.</p>
+    <div class="skills">
+      <span>CIA triad &amp; defence in depth</span><span>Firewalls &amp; NGFW</span><span>IDS / IPS</span>
+      <span>VPN &amp; IPsec / TLS</span><span>IAM &amp; least privilege</span><span>PKI &amp; certificates</span>
+      <span>Network segmentation &amp; Zero Trust</span><span>SIEM &amp; logging</span>
+      <span>Vulnerability &amp; patch management</span>
+      <span class="good">+ SailPoint / IGA</span>
+      <span class="good">+ MFA &amp; SSO (SAML/OAuth)</span>
+      <span class="good">+ Cloud security (AWS) basics</span>
+      <span class="good">+ Incident response &amp; forensics fundamentals</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button data-act="expand">Expand all answers</button>
+    <button data-act="collapse">Collapse all</button>
+  </div>
+
+  <!-- SET 1 -->
+  <div class="setbar"><span class="badge b1">SET 1</span><h3>Basics to Mid-Complexity</h3></div>
+  <p class="setdesc">30 questions — security fundamentals every defender must own cold.</p>
+
+  <details class="qa"><summary><span class="qnum">1.</span>What is the CIA triad?</summary>
+    <div class="ans">The three core goals of security: <strong>Confidentiality</strong> (only authorised parties
+    can access data), <strong>Integrity</strong> (data isn't altered improperly), and <strong>Availability</strong> (systems
+    and data are accessible when needed). Every control maps to one or more — encryption protects confidentiality, hashing/
+    signing protects integrity, redundancy/DDoS protection preserves availability. It's the lens for evaluating any security
+    decision.</div></details>
+
+  <details class="qa"><summary><span class="qnum">2.</span>What is defence in depth?</summary>
+    <div class="ans">Layering multiple, independent controls so no single failure exposes the asset — perimeter
+    firewall, segmentation, host hardening, endpoint protection, IAM, encryption, monitoring. If an attacker breaches one
+    layer, the next still stands. It's the opposite of relying on a single hard shell; in finance you assume any one control
+    can fail and design so the breach is still contained.</div></details>
+
+  <details class="qa"><summary><span class="qnum">3.</span>What is the principle of least privilege?</summary>
+    <div class="ans">Every user, service, and process gets only the minimum access required to do its job, and no
+    more. It limits the blast radius of a compromised account or insider error — a breached account can only reach what it was
+    entitled to. It pairs with regular access reviews to remove privilege creep, and it's a core control IAM/IGA tools like
+    SailPoint exist to enforce.</div></details>
+
+  <details class="qa"><summary><span class="qnum">4.</span>What does a firewall do, and what's the difference between stateless and stateful?</summary>
+    <div class="ans">A firewall enforces traffic policy between zones, permitting or denying by rules. A
+    <strong>stateless</strong> firewall evaluates each packet in isolation against ACLs. A <strong>stateful</strong> firewall
+    tracks connection state, so it automatically allows return traffic for an established session and blocks packets that
+    don't belong to a known flow — more secure and the modern norm.</div></details>
+
+  <details class="qa"><summary><span class="qnum">5.</span>What is a Next-Generation Firewall (NGFW) and how is it more than a traditional firewall?</summary>
+    <div class="ans">An NGFW adds application awareness (identify and control apps regardless of port), user
+    identity integration, deep packet inspection, integrated IPS, and TLS inspection on top of classic port/IP filtering. So
+    instead of just "allow TCP 443," it can enforce "allow this app for this user group and block known threats inside the
+    flow." It moves policy from ports to applications and identities.</div></details>
+
+  <details class="qa"><summary><span class="qnum">6.</span>What's the difference between IDS and IPS?</summary>
+    <div class="ans">An <strong>IDS</strong> (Intrusion Detection System) monitors and alerts on suspicious traffic
+    but sits out-of-band and doesn't block. An <strong>IPS</strong> (Intrusion Prevention System) sits inline and can actively
+    drop or block malicious traffic in real time. IDS = detect and alert; IPS = detect and stop. The trade-off is that an
+    inline IPS can disrupt legitimate traffic on a false positive, so tuning matters.</div></details>
+
+  <details class="qa"><summary><span class="qnum">7.</span>What is network segmentation and why does it matter?</summary>
+    <div class="ans">Dividing the network into zones with controlled boundaries (VLANs, firewalls, subnets) so a
+    compromise in one zone can't freely reach others. It limits lateral movement — an attacker who lands on a workstation
+    can't directly hit the database tier. In finance, segmenting cardholder/PII/regulated systems is both best practice and a
+    compliance requirement. Microsegmentation takes it down to the workload level.</div></details>
+
+  <details class="qa"><summary><span class="qnum">8.</span>What is a DMZ?</summary>
+    <div class="ans">A demilitarised zone is a buffer network between the untrusted internet and the trusted
+    internal network, where internet-facing services (web/email/proxy) live. If a public-facing server in the DMZ is
+    compromised, segmentation and firewall rules stop the attacker pivoting straight into the internal network. It isolates
+    exposed services from sensitive internal assets.</div></details>
+
+  <details class="qa"><summary><span class="qnum">9.</span>What's the difference between authentication, authorization, and accounting (AAA)?</summary>
+    <div class="ans"><strong>Authentication</strong> verifies who you are; <strong>authorization</strong>
+    determines what you're allowed to do; <strong>accounting</strong> logs what you did. They work together: prove identity,
+    grant scoped access, and record the activity for audit. RADIUS/TACACS+ implement AAA for network device and remote
+    access.</div></details>
+
+  <details class="qa"><summary><span class="qnum">10.</span>What is multi-factor authentication and why is it effective?</summary>
+    <div class="ans">MFA requires two or more factors from different categories — something you know (password),
+    have (token/phone), or are (biometric). It's effective because a stolen password alone is useless without the second
+    factor, defeating the most common attack (credential theft/phishing). It's one of the highest-impact, lowest-cost controls,
+    which is why it's mandated for privileged and remote access.</div></details>
+
+  <details class="qa"><summary><span class="qnum">11.</span>What's the difference between symmetric and asymmetric encryption?</summary>
+    <div class="ans">Symmetric uses one shared key for encrypt and decrypt — fast, good for bulk data (AES), but the
+    key must be shared securely. Asymmetric uses a public/private key pair — anything encrypted with one is decrypted by the
+    other — solving key distribution and enabling signatures, but slower. In practice they combine: asymmetric to exchange a
+    symmetric session key, then symmetric for the data (as in TLS).</div></details>
+
+  <details class="qa"><summary><span class="qnum">12.</span>What does TLS provide and how does the handshake establish a secure session?</summary>
+    <div class="ans">TLS provides confidentiality (encryption), integrity, and server (optionally client)
+    authentication. In the handshake the parties agree a cipher suite, the server proves its identity with a certificate, they
+    use asymmetric crypto/key exchange to agree a shared symmetric session key, then switch to fast symmetric encryption for
+    the data. So you get authenticated identity plus an encrypted channel.</div></details>
+
+  <details class="qa"><summary><span class="qnum">13.</span>What is a digital certificate and what does a CA do?</summary>
+    <div class="ans">A certificate binds a public key to an identity (a hostname/org) and is signed by a Certificate
+    Authority. A <strong>CA</strong> is a trusted third party that verifies the identity and signs the cert; clients trust the
+    CA, so they trust certs it signed. This chain of trust is how your browser knows a site's key really belongs to that
+    site rather than an impostor.</div></details>
+
+  <details class="qa"><summary><span class="qnum">14.</span>What is hashing and how does it differ from encryption?</summary>
+    <div class="ans">Hashing is a one-way function producing a fixed-length digest; you can't reverse it to get the
+    input. Encryption is two-way (decryptable with a key). Hashing verifies integrity (did the data change?) and stores
+    passwords (with salt), while encryption protects confidentiality. A good password hash uses a slow, salted algorithm
+    (bcrypt/Argon2) to resist brute force.</div></details>
+
+  <details class="qa"><summary><span class="qnum">15.</span>What is a VPN and what's the difference between site-to-site and remote-access?</summary>
+    <div class="ans">A VPN creates an encrypted tunnel over an untrusted network. <strong>Site-to-site</strong>
+    connects whole networks (branch to data centre), transparent to users. <strong>Remote-access</strong> connects an
+    individual user's device into the corporate network (typically with a client and MFA). Both protect data in transit;
+    remote-access is the one to harden heavily since it extends the network to untrusted endpoints.</div></details>
+
+  <details class="qa"><summary><span class="qnum">16.</span>What is phishing and how do you defend against it technically and procedurally?</summary>
+    <div class="ans">Phishing tricks users into revealing credentials or running malware via deceptive messages.
+    Defences layer technical and human controls: email filtering/anti-spoofing (SPF, DKIM, DMARC), MFA so stolen passwords
+    fail, link/attachment sandboxing, EDR on endpoints, and user awareness training plus easy reporting. No single control
+    stops it — you reduce the chance and limit the damage when one slips through.</div></details>
+
+  <details class="qa"><summary><span class="qnum">17.</span>What are SPF, DKIM, and DMARC?</summary>
+    <div class="ans">Email anti-spoofing controls. <strong>SPF</strong> lists which servers may send mail for a
+    domain. <strong>DKIM</strong> cryptographically signs messages so the recipient can verify they weren't altered and came
+    from the domain. <strong>DMARC</strong> ties them together with a policy (quarantine/reject) and reporting for messages
+    that fail. Together they make it much harder to impersonate your domain.</div></details>
+
+  <details class="qa"><summary><span class="qnum">18.</span>What is a DDoS attack and how is it mitigated?</summary>
+    <div class="ans">A Distributed Denial of Service floods a target with traffic from many sources to exhaust
+    bandwidth or resources, harming availability. Mitigation: upstream scrubbing/cloud DDoS protection, rate limiting,
+    anycast to absorb/distribute load, and filtering known-bad sources. You can't always stop the traffic at your own edge —
+    you need provider-level capacity in front of you, planned before an attack.</div></details>
+
+  <details class="qa"><summary><span class="qnum">19.</span>What's the difference between a vulnerability, a threat, and a risk?</summary>
+    <div class="ans">A <strong>vulnerability</strong> is a weakness; a <strong>threat</strong> is something that could
+    exploit it; <strong>risk</strong> is the likelihood and impact of that happening. Example: an unpatched server
+    (vulnerability), an attacker scanning for it (threat), and the chance of a breach and its cost (risk). Security work is
+    risk management — prioritising the vulnerabilities whose exploitation would hurt most.</div></details>
+
+  <details class="qa"><summary><span class="qnum">20.</span>What is patch management and why is it a core security control?</summary>
+    <div class="ans">The disciplined process of identifying, testing, and deploying software/firmware updates that
+    fix vulnerabilities. It's core because most breaches exploit known, already-patched flaws. Good practice prioritises by
+    severity and exposure (internet-facing critical CVEs first), tests to avoid breaking production, and tracks coverage. The
+    hard part is balancing speed against stability under change control.</div></details>
+
+  <details class="qa"><summary><span class="qnum">21.</span>What is the difference between an ACL and a security group?</summary>
+    <div class="ans">A network ACL is typically stateless and evaluates traffic at a subnet/interface boundary with
+    ordered allow/deny rules. A security group (e.g., in AWS) is stateful and attached to an instance/resource — allow return
+    traffic automatically. ACLs are coarse, subnet-level guardrails; security groups are fine-grained, per-workload controls.
+    Defence in depth often uses both.</div></details>
+
+  <details class="qa"><summary><span class="qnum">22.</span>What is a SIEM and why is centralised logging important?</summary>
+    <div class="ans">A SIEM aggregates logs/events from across the estate, correlates them, and alerts on
+    suspicious patterns. Centralised logging matters because an attack shows up as related events across many systems — a
+    failed login here, a privilege change there — that only make sense together. It also protects evidence (attackers delete
+    local logs) and supports investigation, compliance, and detection.</div></details>
+
+  <details class="qa"><summary><span class="qnum">23.</span>What is the difference between encryption in transit and at rest?</summary>
+    <div class="ans">In transit protects data moving across networks (TLS, IPsec) from interception. At rest
+    protects stored data (disk/database/backup encryption) from theft of the media or unauthorised file access. You need both:
+    TLS won't help if someone steals an unencrypted backup, and disk encryption won't help if data is sniffed on the wire. In
+    finance both are typically mandated.</div></details>
+
+  <details class="qa"><summary><span class="qnum">24.</span>What is IAM and where does an IGA tool like SailPoint fit?</summary>
+    <div class="ans">Identity and Access Management governs who can access what. <strong>IGA</strong> (Identity
+    Governance &amp; Administration) tools like SailPoint manage the lifecycle — provisioning access on joining, adjusting on
+    role change, deprovisioning on exit, running access certifications/reviews, and enforcing segregation-of-duties. It turns
+    least privilege from a policy into an auditable, automated process across many systems.</div></details>
+
+  <details class="qa"><summary><span class="qnum">25.</span>What is single sign-on, and how do SAML and OAuth differ?</summary>
+    <div class="ans">SSO lets a user authenticate once and access many applications. <strong>SAML</strong> is an
+    XML-based standard mainly for enterprise web SSO (authentication/federation). <strong>OAuth 2.0</strong> is an
+    authorization framework for delegated access (granting an app limited access to resources), often paired with OIDC for
+    authentication. Simply: SAML/OIDC for "who are you," OAuth for "what may this app do on your behalf."</div></details>
+
+  <details class="qa"><summary><span class="qnum">26.</span>What is malware, and name a few categories.</summary>
+    <div class="ans">Malicious software designed to harm or gain unauthorised access. Categories: viruses (attach
+    to files), worms (self-propagate across networks), trojans (disguised as legitimate), ransomware (encrypts data for
+    extortion), spyware/keyloggers, and rootkits (hide deep in the system). Defence combines endpoint protection/EDR, patching,
+    least privilege, segmentation, and backups (especially against ransomware).</div></details>
+
+  <details class="qa"><summary><span class="qnum">27.</span>What is a man-in-the-middle attack and how is it prevented?</summary>
+    <div class="ans">An attacker secretly relays/alters communication between two parties who think they're talking
+    directly — to eavesdrop or tamper. Prevention: strong encryption with authentication (TLS with valid certificates so you
+    verify the other end), certificate pinning where appropriate, secure DNS, and protections against ARP spoofing on the LAN.
+    The key is authenticating the endpoint, not just encrypting blindly.</div></details>
+
+  <details class="qa"><summary><span class="qnum">28.</span>What is the difference between black-box, white-box, and a vulnerability scan vs a penetration test?</summary>
+    <div class="ans">A vulnerability scan automatically finds known weaknesses broadly; a penetration test has skilled
+    humans actively exploit weaknesses to show real impact and chained attacks. <strong>Black-box</strong> testing gives the
+    tester no inside knowledge (simulating an outsider); <strong>white-box</strong> provides full information (code/architecture)
+    for thoroughness. Scans are frequent and wide; pen tests are periodic and deep.</div></details>
+
+  <details class="qa"><summary><span class="qnum">29.</span>What is a zero-day vulnerability?</summary>
+    <div class="ans">A flaw unknown to the vendor (or with no patch yet available), so defenders have "zero days" to
+    prepare and signature-based tools may not detect it. Because you can't patch it immediately, you rely on defence in depth —
+    segmentation, least privilege, behaviour-based detection (anomalies, not signatures), and rapid response — to limit exposure
+    until a fix exists.</div></details>
+
+  <details class="qa"><summary><span class="qnum">30.</span>What are the high-level phases of incident response?</summary>
+    <div class="ans">A common model: <strong>Preparation</strong>, <strong>Identification</strong> (detect and
+    confirm), <strong>Containment</strong> (limit spread), <strong>Eradication</strong> (remove the threat),
+    <strong>Recovery</strong> (restore safely), and <strong>Lessons Learned</strong> (post-incident review). The discipline is
+    to contain without destroying evidence and to recover only once the threat is truly eradicated, then feed improvements
+    back into preparation.</div></details>
+
+
+  <!-- SET 2 -->
+  <div class="setbar"><span class="badge b2">SET 2</span><h3>More Complex</h3></div>
+  <p class="setdesc">20 questions — architecture-level depth, attack techniques, and defensive design.</p>
+
+  <details class="qa"><summary><span class="qnum">31.</span>What is Zero Trust and how does it differ from the traditional perimeter model?</summary>
+    <div class="ans">The traditional model trusts everything inside the perimeter ("castle and moat"). Zero Trust
+    assumes no implicit trust based on location — every request is authenticated, authorized, and continuously verified
+    ("never trust, always verify"), with least-privilege access and microsegmentation. It matters because once an attacker is
+    inside a flat trusted network they move freely; Zero Trust removes that free movement by verifying every hop and
+    identity.</div></details>
+
+  <details class="qa"><summary><span class="qnum">32.</span>How does TLS inspection on a firewall work, and what are the trade-offs?</summary>
+    <div class="ans">The firewall terminates the client's TLS, inspects the decrypted traffic for threats/policy,
+    then re-encrypts to the server — acting as a sanctioned man-in-the-middle using an internal CA the endpoints trust.
+    Trade-offs: it's essential because most threats hide in encrypted traffic, but it adds latency/load, raises privacy and
+    compliance concerns, and breaks certificate-pinned apps. You typically exempt sensitive categories (banking, health) from
+    inspection.</div></details>
+
+  <details class="qa"><summary><span class="qnum">33.</span>What is lateral movement and how do you detect and limit it?</summary>
+    <div class="ans">After an initial foothold, an attacker moves from host to host toward valuable targets, often
+    using stolen credentials. Limit it with segmentation/microsegmentation, least privilege, disabling unnecessary protocols,
+    and tiered admin (no domain admin on workstations). Detect it via SIEM/EDR signals — unusual internal connections, new admin
+    logons, pass-the-hash patterns, and east-west traffic that doesn't fit normal baselines.</div></details>
+
+  <details class="qa"><summary><span class="qnum">34.</span>Explain how Kerberos authentication works at a high level and a common attack against it.</summary>
+    <div class="ans">In Kerberos a client authenticates to the KDC and receives a Ticket Granting Ticket, then
+    presents it to get service tickets for specific resources — so the password isn't sent to each service. Common attacks:
+    <strong>Kerberoasting</strong> (request service tickets and crack the service account's password offline) and
+    <strong>Golden Ticket</strong> (forging TGTs after stealing the KRBTGT key). Defences include strong service-account
+    passwords, least privilege, and monitoring for anomalous ticket requests.</div></details>
+
+  <details class="qa"><summary><span class="qnum">35.</span>What is the difference between RBAC, ABAC, and PAM?</summary>
+    <div class="ans"><strong>RBAC</strong> grants access by role (job function). <strong>ABAC</strong> grants by
+    attributes/policy (department + location + time + sensitivity) for finer, context-aware control. <strong>PAM</strong>
+    (Privileged Access Management) specifically secures high-power accounts — vaulting credentials, just-in-time elevation,
+    session recording. RBAC/ABAC decide who gets what; PAM tightly governs the most dangerous accounts.</div></details>
+
+  <details class="qa"><summary><span class="qnum">36.</span>How does a SQL injection attack work and how is it prevented?</summary>
+    <div class="ans">An attacker inserts malicious SQL into an input that's concatenated into a query, so the
+    database executes attacker-controlled commands — reading or altering data, sometimes the whole DB. Prevention:
+    parameterised queries/prepared statements (the fix), input validation, least-privilege DB accounts, and a WAF as a backstop.
+    The root cause is mixing untrusted input with code, so the durable fix is to separate data from query
+    structure.</div></details>
+
+  <details class="qa"><summary><span class="qnum">37.</span>What is a WAF and how does it differ from a network firewall?</summary>
+    <div class="ans">A Web Application Firewall inspects HTTP/HTTPS at L7 to block web attacks — SQL injection, XSS,
+    and OWASP Top 10 patterns — understanding requests, parameters, and payloads. A network firewall works at L3/L4 on IPs and
+    ports and doesn't understand application content. They're complementary: the network firewall controls who can connect, the
+    WAF protects the application logic from malicious requests that are otherwise "allowed."</div></details>
+
+  <details class="qa"><summary><span class="qnum">38.</span>What is DNS tunneling/exfiltration and how do you detect it?</summary>
+    <div class="ans">Attackers encode data inside DNS queries/responses to smuggle it out or run C2, because DNS is
+    often allowed outbound and lightly inspected. Detection: unusually high DNS query volume, abnormally long or high-entropy
+    subdomains, queries to rare/newly-registered domains, and TXT-record abuse. Defences include DNS monitoring/filtering,
+    restricting which resolvers hosts may use, and alerting on these anomalies in the SIEM.</div></details>
+
+  <details class="qa"><summary><span class="qnum">39.</span>What is certificate pinning and what problem does it solve (and create)?</summary>
+    <div class="ans">Pinning hard-codes the expected certificate/public key in a client so it only trusts that
+    specific cert, defeating man-in-the-middle even if a rogue CA issues a valid-looking cert. The downside: it breaks
+    legitimate TLS inspection and complicates cert rotation — if you change the cert without updating the pin, the app stops
+    working. So it's powerful for high-assurance apps but operationally rigid.</div></details>
+
+  <details class="qa"><summary><span class="qnum">40.</span>How would you design secure remote access for a workforce?</summary>
+    <div class="ans">Layered: enforce MFA on every remote login, use a VPN or Zero Trust Network Access broker that
+    grants per-application (not full-network) access, require device posture checks (patched, encrypted, EDR present), apply
+    least privilege and segmentation so remote users reach only what they need, and log/monitor sessions. The goal is to extend
+    access without extending the trusted network to unmanaged, possibly-compromised endpoints.</div></details>
+
+  <details class="qa"><summary><span class="qnum">41.</span>What is the difference between IPsec's AH and ESP, and what is IKE?</summary>
+    <div class="ans">In IPsec, <strong>AH</strong> provides integrity and authentication but no encryption;
+    <strong>ESP</strong> provides confidentiality (encryption) plus integrity — so ESP is what's used in practice.
+    <strong>IKE</strong> (Internet Key Exchange) negotiates the security associations and keys in two phases (establish a secure
+    channel, then the IPsec parameters). Mismatched IKE/ESP parameters between peers are the usual reason a tunnel won't
+    establish.</div></details>
+
+  <details class="qa"><summary><span class="qnum">42.</span>What is segregation of duties and why does IGA enforce it?</summary>
+    <div class="ans">Segregation of Duties ensures no single person holds combinations of access that enable fraud or
+    error without a check — e.g., the person who creates a payment can't also approve it. IGA tools enforce SoD by defining
+    toxic-combination rules, flagging or blocking access requests that violate them, and surfacing violations during access
+    certifications. In a financial firm it's both a security control and a regulatory requirement.</div></details>
+
+  <details class="qa"><summary><span class="qnum">43.</span>How do you secure an AWS environment at the network layer?</summary>
+    <div class="ans">Use VPCs with private subnets for sensitive workloads, security groups (stateful, per-resource)
+    and NACLs (stateless, subnet) for layered filtering, no broad <code>0.0.0.0/0</code> ingress, and access to private resources
+    via bastion/SSM or VPN rather than public IPs. Add VPC endpoints to keep traffic off the internet, flow logs for visibility,
+    and least-privilege IAM. The principles mirror on-prem: segment, least privilege, log, and minimise exposure.</div></details>
+
+  <details class="qa"><summary><span class="qnum">44.</span>What is the difference between detection and prevention controls, and why do you need both?</summary>
+    <div class="ans">Prevention controls stop bad things happening (firewalls, MFA, patching, access control);
+    detection controls find what got through (SIEM, IDS, EDR, anomaly detection). You need both because prevention is never
+    perfect — some attacks bypass it, and zero-days exist. Without detection you can be breached for months unnoticed (long
+    "dwell time"). Mature security assumes prevention will sometimes fail and invests in catching it fast.</div></details>
+
+  <details class="qa"><summary><span class="qnum">45.</span>What is privilege escalation and what are common vectors?</summary>
+    <div class="ans">Gaining higher rights than granted — vertical (user→admin) or horizontal (access another
+    user's data). Common vectors: unpatched OS/kernel flaws, misconfigured permissions and writable services, stored/cached
+    credentials, excessive token/group membership, and sudo/SUID misconfigurations. Defences: patching, least privilege, removing
+    local admin, credential hygiene, and monitoring for unexpected privilege changes.</div></details>
+
+  <details class="qa"><summary><span class="qnum">46.</span>What is a honeypot and how does it aid defence?</summary>
+    <div class="ans">A decoy system/service deliberately exposed to attract and study attackers. Because no
+    legitimate user should ever touch it, any interaction is high-confidence malicious — making it a low-false-positive early
+    warning of intrusion and a source of intelligence on attacker techniques. Honeytokens (fake credentials/files) apply the
+    same idea inside real systems to detect lateral movement and data theft.</div></details>
+
+  <details class="qa"><summary><span class="qnum">47.</span>How do SOAR and SIEM complement each other?</summary>
+    <div class="ans">SIEM collects, correlates, and alerts on security events; <strong>SOAR</strong> (Security
+    Orchestration, Automation and Response) takes those alerts and runs automated playbooks — enrich the alert, block an IP,
+    disable an account, open a ticket — reducing manual toil and response time. SIEM is the detection/visibility brain; SOAR is
+    the automated hands that act consistently and fast on what the SIEM finds.</div></details>
+
+  <details class="qa"><summary><span class="qnum">48.</span>What is the MITRE ATT&amp;CK framework and how is it used defensively?</summary>
+    <div class="ans">ATT&amp;CK is a curated knowledge base of real-world adversary tactics and techniques across the
+    attack lifecycle (initial access, persistence, lateral movement, exfiltration, etc.). Defenders use it to map their
+    detection coverage to known techniques, find gaps, build/test detections, and communicate threats in a common language. It
+    shifts thinking from generic alerts to "which attacker behaviours can we actually detect?"</div></details>
+
+  <details class="qa"><summary><span class="qnum">49.</span>How do you securely handle and store secrets/credentials for applications?</summary>
+    <div class="ans">Never in code or config files. Use a secrets manager/vault (HashiCorp Vault, AWS Secrets Manager,
+    CyberArk) that issues secrets at runtime, supports rotation, scopes access by identity, and audits retrieval. Prefer
+    short-lived, dynamically-generated credentials and machine identities over static long-lived keys. Keep secrets out of logs
+    and source control, and rotate immediately on any suspected exposure.</div></details>
+
+  <details class="qa"><summary><span class="qnum">50.</span>What is the difference between a false positive and a false negative, and why does the balance matter?</summary>
+    <div class="ans">A false positive is an alert on benign activity; a false negative is a real attack that wasn't
+    detected. The balance matters because too many false positives cause alert fatigue and missed real threats, while tuning too
+    loosely creates false negatives — actual breaches slipping by. Good detection engineering tunes for high-fidelity alerts and
+    accepts that a false negative (a missed attack) is usually the costlier error to design against.</div></details>
+
+  <!-- SET 3 -->
+  <div class="setbar"><span class="badge b3">SET 3</span><h3>Scenario-Based</h3></div>
+  <p class="setdesc">10 real-world security scenarios — show containment instinct and risk judgement.</p>
+
+  <details class="qa"><summary><span class="qnum">51.</span>Scenario: EDR flags possible ransomware encrypting files on a finance workstation. What are your first actions?</summary>
+    <div class="ans">Contain immediately: isolate the host from the network (quarantine via EDR or pull it off the
+    LAN/Wi-Fi) to stop spread and any C2, but don't power it off if I need volatile evidence. Identify scope — is it one host or
+    spreading? Disable the involved user account and check for lateral movement. Preserve evidence/logs, engage the IR plan and
+    stakeholders, then eradicate and recover from known-good backups. Speed of containment limits the blast radius — that's the
+    priority over investigation.</div></details>
+
+  <details class="qa"><summary><span class="qnum">52.</span>Scenario: A user reports they clicked a link and entered their password on a fake site. What do you do?</summary>
+    <div class="ans">Assume the credentials are compromised. Immediately reset the user's password and revoke active
+    sessions/tokens, check whether MFA stopped account use and review recent logins/activity for that account (impossible travel,
+    new devices, mailbox rules). Look for others who received the same phishing message and block the malicious domain/URL.
+    Then report and educate. Fast credential invalidation plus checking for other victims contains it before it
+    spreads.</div></details>
+
+  <details class="qa"><summary><span class="qnum">53.</span>Scenario: The SIEM shows hundreds of failed logins for one admin account, then a success. How do you respond?</summary>
+    <div class="ans">This pattern is a likely brute-force/password-spray that succeeded. I treat the account as
+    compromised: disable or force-reset it and revoke sessions, then investigate what the successful session did — source IP,
+    commands, access, lateral movement. I check whether MFA should have blocked it (was it enforced?), look for the same source
+    hitting other accounts, and block it. Follow-up: enforce MFA/lockout policies and review why the success wasn't prevented.</div></details>
+
+  <details class="qa"><summary><span class="qnum">54.</span>Scenario: A critical zero-day is announced for an internet-facing system you run, no patch yet. What now?</summary>
+    <div class="ans">Risk-manage the window. Assess exposure (is the vulnerable feature reachable from the internet?),
+    then apply compensating controls: vendor mitigations/workarounds, WAF/IPS virtual patching signatures, restricting access to
+    the affected service (IP allowlisting, taking non-essential exposure offline), and heightened monitoring for exploitation
+    indicators. Communicate the risk to stakeholders. Patch as soon as it's available and tested. The mindset: reduce exposure and
+    increase detection until you can fix the root cause.</div></details>
+
+  <details class="qa"><summary><span class="qnum">55.</span>Scenario: An employee is leaving on bad terms. What do you do from a network-security standpoint?</summary>
+    <div class="ans">Coordinate a clean, timely deprovision: disable accounts and revoke access (network, VPN, apps,
+    privileged/PAM, cloud, physical) at the agreed time, ideally orchestrated through IGA so nothing is missed, and rotate any
+    shared secrets they knew. Review their recent activity for unusual data access/exfiltration, and monitor for use of any
+    lingering credentials. Insider risk at offboarding is real, so completeness and timing of access removal — and an audit trail
+    of it — are key.</div></details>
+
+  <details class="qa"><summary><span class="qnum">56.</span>Scenario: Monitoring shows large data transfers from an internal server to an unknown external IP at 3 a.m. How do you investigate?</summary>
+    <div class="ans">Treat it as possible exfiltration. I check what the server is, whether that destination/volume/
+    time is expected (a legitimate backup or feed?), and identify the process and account driving it. If it's not legitimate, I
+    contain — block the destination, isolate the server, preserve evidence/flows — then investigate how it was compromised and
+    what data left. The discriminator is baseline: known backup to a known endpoint is fine; an unknown IP at an odd hour with
+    high volume is an incident until proven otherwise.</div></details>
+
+  <details class="qa"><summary><span class="qnum">57.</span>Scenario: A business team wants a firewall rule opening a database server directly to the internet "to make integration easier." How do you respond?</summary>
+    <div class="ans">Push back with a secure alternative, not a flat "no." Exposing a database directly to the internet
+    is a severe risk (a top breach cause). I'd understand the actual need and propose safer designs: an API/application tier in a
+    DMZ, a site-to-site VPN or private connectivity to the partner, IP allowlisting, and least-privilege access — never the raw DB
+    port open to all. Document the risk and decision. Security's job is to enable the business safely, offering the secure path
+    rather than blocking outright.</div></details>
+
+  <details class="qa"><summary><span class="qnum">58.</span>Scenario: You discover a server has been running with an expired antivirus/EDR agent for months. What's your action and concern?</summary>
+    <div class="ans">Concern: that host has been a blind spot — potentially compromised without detection (dwell time).
+    Action: get the agent updated/reinstalled and the host fully scanned, but also hunt for indicators of compromise on it given
+    the gap, check logs/SIEM for suspicious activity over that period, and verify patch status. Then fix the systemic cause — why
+    did monitoring not flag a dead agent? — with coverage alerting so dark endpoints are detected quickly in future.</div></details>
+
+  <details class="qa"><summary><span class="qnum">59.</span>Scenario: A penetration test report lists 50 findings. How do you prioritise remediation?</summary>
+    <div class="ans">Risk-based, not count-based. I prioritise by exploitability and impact: critical, internet-facing,
+    easily exploited issues (especially those enabling data access or RCE) first, then chained findings that combine into a serious
+    path. I consider compensating controls already in place and business impact of the affected assets. I'd track them with owners
+    and deadlines, quick-win the easy high-impact fixes, and risk-accept or schedule the low-severity ones. Fixing all 50 equally
+    wastes effort — focus on what actually reduces the most risk fastest.</div></details>
+
+  <details class="qa"><summary><span class="qnum">60.</span>Scenario: During an active incident, leadership wants to immediately wipe and rebuild the affected servers. Why might you advise caution?</summary>
+    <div class="ans">Wiping destroys forensic evidence needed to understand scope, root cause, and whether the attacker
+    persists elsewhere — rebuild too soon and you may restore the same vulnerability or miss that other systems are compromised,
+    leading to reinfection. I'd advise: contain and isolate now, capture forensic images/logs first, confirm the entry point and
+    full scope, then eradicate and rebuild from known-good. Balance the urgency to recover against the need to learn enough to
+    ensure the threat is truly gone — recovering blind often means doing it all again.</div></details>
+</section>
+
+
+  </main>
+</div>
+</body>
+</html>
